@@ -835,8 +835,359 @@ select.field, .form-row .field, .form-grid .field {
   </aside>
 </div>
 <script>
-// حالة عرض ثابتة — بتتحمّل بس لما مفيش سيرفر (نسخة GitHub Pages).
-window.DI_WAN_DEMO_STATE = {"members": [{"id": "instinct", "name": "Instinct", "role": "CEO و R&D", "brief": "بيشغّل الشغل ويتابعه، وقبل أي قرار بيكلم الأونر ويتأكد إنه فهمه، ويقول رأيه بصراحة", "provider": "internal", "model": "orchestrator", "key_env": null, "status": "coordinator", "sort": 0, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "إدارة الديوان", "active": 1, "last_activity": {"at": "2026-12-24T23:30:38.431Z", "text": "١) الاتفاق: نبدأ بفيديو قصير.\n٢) الخلاف: القناة الأولى.\n٣) التوصية: فيديو ٣٠ ثانية + منشور.\n٤) محتاج قرارك: الميزانية.", "phase": "synthesis"}}, {"id": "chatgpt", "name": "ChatGPT", "role": "مستشار التخطيط والتحليل", "brief": "تفكيك المشكلة لخطوات قابلة للتنفيذ", "provider": "openai", "model": "gpt-4.1", "key_env": "OPENAI_API_KEY", "status": "offline", "sort": 10, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "التخطيط والتحليل", "active": 1, "last_activity": null}, {"id": "claude", "name": "Claude", "role": "مستشار الإبداع والكتابة", "brief": "كتابة وصياغة وتفكير عميق", "provider": "anthropic", "model": "claude-sonnet-5-6", "key_env": "ANTHROPIC_API_KEY", "status": "offline", "sort": 20, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "الإبداع والكتابة", "active": 1, "last_activity": null}, {"id": "gemini", "name": "Gemini", "role": "مستشار البحث والمعرفة", "brief": "بحث ومقارنة مصادر", "provider": "google", "model": "gemini-3-pro", "key_env": "GEMINI_API_KEY", "status": "offline", "sort": 30, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "البحث والمعرفة", "active": 1, "last_activity": {"at": "2026-12-24T23:30:38.428Z", "text": "نقطة اتفاق: الفكرة واضحة. اعتراضي: مفيش ميزانية. الناقص: اسم الجمهور. (رد 2)", "phase": "debate"}}, {"id": "mistral", "name": "Mistral", "role": "المستشار التقني ومساعد التنفيذ", "brief": "كود وتنفيذ ومساندة تقنية", "provider": "mistral", "model": "mistral-large-latest", "key_env": "MISTRAL_API_KEY", "status": "offline", "sort": 40, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "التنفيذ التقني", "active": 1, "last_activity": null}, {"id": "reviewer", "name": "Reviewer", "role": "مراجع مستقل ومصادر", "brief": "مراجعة مستقلة للمخرجات، وتحقّق من المصادر والادعاءات", "provider": "i2i", "model": "instinct-peer", "key_env": null, "status": "unlinked", "sort": 50, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "المراجعة المستقلة", "active": 1, "last_activity": {"at": "2026-12-24T23:30:38.432Z", "text": "طلب مراجعة اتجهّز لمقعد المراجعة. المقعد ده مش API: الطلب بيتبعت عبر قناة Instinct بعد ما المراجع يوافق بنفسه، ومقعد المراجعة يفضل غير مفعّل", "phase": "review_request"}}, {"id": "video", "name": "فيديو / Flow", "role": "مستشار الفيديو", "brief": "كليب من نص أو من صورة — بيتفتح في المتصفح على حساب السلطان، مش API في الكود", "provider": "browser", "model": "google-flow", "key_env": null, "status": "browser", "sort": 60, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "الفيديو", "active": 1, "last_activity": null}, {"id": "voice", "name": "صوت", "role": "مستشار الصوت", "brief": "موسيقى وتعليق صوتي — المقعد محجوز لحد ما تجربة الأداة تخلص", "provider": "browser", "model": null, "key_env": null, "status": "pending", "sort": 70, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "الصوت", "active": 1, "last_activity": null}], "sessions": [{"id": "8d1ab577-21ab-4213-860a-649a6896c115", "title": "فيديو تعريفي للديوان", "brief": "عايز فيديو تعريفي قصير عن الديوان الكأس، ينشر على السوشيال، ومحتاجه خطة واضحة", "status": "awaiting_review", "created_at": "2026-12-24T23:30:38.400Z", "closed_at": null, "mode": "demo"}], "latest": {"session": {"id": "8d1ab577-21ab-4213-860a-649a6896c115", "title": "فيديو تعريفي للديوان", "brief": "عايز فيديو تعريفي قصير عن الديوان الكأس، ينشر على السوشيال، ومحتاجه خطة واضحة", "status": "awaiting_review", "created_at": "2026-12-24T23:30:38.400Z", "closed_at": null, "mode": "demo"}, "messages": [{"id": "aded1014-26e1-43c0-a503-93eeaa1f3a22", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "instinct", "author": "Instinct", "phase": "intake", "round": 0, "body": "عايز فيديو تعريفي قصير عن الديوان الكأس، ينشر على السوشيال، ومحتاجه خطة واضحة", "created_at": "2026-12-24T23:30:38.400Z"}, {"id": "a7267aec-28ed-44e0-9c7a-ff6da15e9b62", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "instinct", "author": "Instinct", "phase": "assignment", "round": 0, "body": "[محاكاة] توزيع على نموذج توضيحي · مستشار البحث والمعرفة: إيه المعلومات والحقائق اللي لازم نتأكد منها قبل التنفيذ؟ وإيه اللي ناقص؟ اختصر.", "created_at": "2026-12-24T23:30:38.410Z"}, {"id": "a4d3b5e5-914e-412f-a924-9399cea93bc1", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "gemini", "author": "نموذج توضيحي · مستشار البحث والمعرفة", "phase": "answer", "round": 1, "body": "رأيي: الفكرة قابلة للتنفيذ لو حددنا الجمهور والقناة. (رد 1)", "created_at": "2026-12-24T23:30:38.425Z"}, {"id": "d9cb5867-ed48-4aca-8b7f-72ffdb4b3b4c", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "gemini", "author": "نموذج توضيحي · مستشار البحث والمعرفة", "phase": "debate", "round": 2, "body": "نقطة اتفاق: الفكرة واضحة. اعتراضي: مفيش ميزانية. الناقص: اسم الجمهور. (رد 2)", "created_at": "2026-12-24T23:30:38.428Z"}, {"id": "38d26b08-a592-4321-a392-e2db242e53ab", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "instinct", "author": "Instinct", "phase": "synthesis", "round": 3, "body": "١) الاتفاق: نبدأ بفيديو قصير.\n٢) الخلاف: القناة الأولى.\n٣) التوصية: فيديو ٣٠ ثانية + منشور.\n٤) محتاج قرارك: الميزانية.", "created_at": "2026-12-24T23:30:38.431Z"}, {"id": "ea1938e3-4d7e-43d7-ba51-b4b65e5cd9e9", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "reviewer", "author": "النظام", "phase": "review_request", "round": 0, "body": "طلب مراجعة اتجهّز لمقعد المراجعة. المقعد ده مش API: الطلب بيتبعت عبر قناة Instinct بعد ما المراجع يوافق بنفسه، ومقعد المراجعة يفضل غير مفعّل لحد موافقته.", "created_at": "2026-12-24T23:30:38.432Z"}], "tasks": [{"id": "6bf6da82-d564-4c3c-986d-b2e9350dead2", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "title": "إيه المعلومات والحقائق اللي لازم نتأكد منها قبل التنفيذ؟ وإيه اللي ناقص؟ اختصر.", "assignee_id": "gemini", "status": "answered", "result": "رأيي: الفكرة قابلة للتنفيذ لو حددنا الجمهور والقناة. (رد 1)", "created_at": "2026-12-24T23:30:38.410Z", "updated_at": "2026-12-24T23:30:38.425Z"}], "decisions": [{"id": "681ed7b7-5602-4039-8c7e-9cd37501624c", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "title": "فيديو تعريفي للديوان", "body": "١) الاتفاق: نبدأ بفيديو قصير.\n٢) الخلاف: القناة الأولى.\n٣) التوصية: فيديو ٣٠ ثانية + منشور.\n٤) محتاج قرارك: الميزانية.", "objection": null, "chief_response": null, "owner_approved": 0, "created_at": "2026-12-24T23:30:38.432Z"}]}, "video": {"google_omni_flash": true, "runway": false, "pika": false, "sora": false, "note": "Sora API اتقفل سبتمبر ٢٠٢٦. المسار الحالي Omni Flash على مفتاح Gemini، وRunway/Pika بفلوس."}, "events": [{"id": "3096242a-ad20-46e4-ac16-fc232ec945f1", "ts": "2026-12-24T23:30:38.432Z", "actor": "instinct", "kind": "synthesis", "subject": "فيديو تعريفي للديوان", "detail": "محاكاة · تجميع الآراء وكتابة التوصية", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}, {"id": "cc145bdf-3fdb-4366-9610-b7cbe9aa9055", "ts": "2026-12-24T23:30:38.432Z", "actor": "instinct", "kind": "review_requested", "subject": "مقعد المراجعة", "detail": "طلب مراجعة مستقلة اتبعت", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}, {"id": "1f186996-e34a-4dcd-8c5e-f1a1a8fabef6", "ts": "2026-12-24T23:30:38.432Z", "actor": "instinct", "kind": "owner_approval", "subject": "فيديو تعريفي للديوان", "detail": "التوصية جاهزة ومستنية قرارك", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}, {"id": "81ce7c07-7638-4c3d-82c8-966eb2cdf355", "ts": "2026-12-24T23:30:38.426Z", "actor": "gemini", "kind": "answered", "subject": "مستشار البحث والمعرفة", "detail": "محاكاة · رأيي: الفكرة قابلة للتنفيذ لو حددنا الجمهور والقناة. (رد 1)", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}, {"id": "2674ebb1-e31e-47db-a3f2-384fddeea9a0", "ts": "2026-12-24T23:30:38.410Z", "actor": "instinct", "kind": "session_started", "subject": "فيديو تعريفي للديوان", "detail": "محاكاة · توزيع على 1 مستشار", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}], "knowledge": [], "archive": [], "mode": {"demo": true, "label": "وضع العرض — نسخة ثابتة", "detail": "دي نسخة عرض على GitHub Pages. مفيش سيرفر متوصل، فالجلسة اللي في غرفة النقاش محفوظة ومعلّمة «محاكاة»، والتشغيل الحقيقي محتاج السيرفر."}};
+// المحرك في المتصفح: كل مفتاح بيتخزن عند المستخدم نفسه في localStorage،
+// ومفيش أي مفتاح في الكود ولا في الريبو ولا على أي سيرفر.
+// النداءات بتروح للمزوّد مباشرة من المتصفح (CORS مفتوح عند الثلاثة).
+
+const KEY_STORE = 'diwan.keys.v1';
+
+const PROVIDERS = {
+    gemini: {
+        id: 'gemini',
+        label: 'Gemini',
+        keyHint: 'AI Studio → Get API key',
+        keyUrl: 'https://aistudio.google.com/apikey',
+        model: 'gemini-3.5-flash-lite',
+    },
+    groq: {
+        id: 'groq',
+        label: 'Groq',
+        keyHint: 'console.groq.com → API Keys',
+        keyUrl: 'https://console.groq.com/keys',
+        model: 'openai/gpt-oss-120b',
+    },
+    mistral: {
+        id: 'mistral',
+        label: 'Mistral',
+        keyHint: 'console.mistral.ai → API Keys',
+        keyUrl: 'https://console.mistral.ai/api-keys',
+        model: 'mistral-small-latest',
+    },
+};
+
+// نوع المقعد: مباشر (API من المتصفح) ولا مُوصَّل (الرد بيوصل عن طريق Instinct).
+const SEAT_KIND = {
+    direct: 'مباشر',
+    relayed: 'مُوصَّل عبر Instinct',
+    tool: 'أداة',
+    unlinked: 'غير مفعّل',
+};
+
+function readAll() {
+    try {
+        return JSON.parse(localStorage.getItem(KEY_STORE) || '{}') || {};
+    } catch {
+        return {};
+    }
+}
+
+function getKey(providerId) {
+    const value = readAll()[providerId];
+    return typeof value === 'string' && value.trim() ? value.trim() : '';
+}
+
+function setKey(providerId, value) {
+    const all = readAll();
+    const clean = String(value || '').trim();
+    if (clean) all[providerId] = clean;
+    else delete all[providerId];
+    localStorage.setItem(KEY_STORE, JSON.stringify(all));
+    return Boolean(clean);
+}
+
+function clearKeys() {
+    localStorage.removeItem(KEY_STORE);
+}
+
+function keyStatus() {
+    return Object.keys(PROVIDERS).map((id) => ({
+        ...PROVIDERS[id],
+        hasKey: Boolean(getKey(id)),
+    }));
+}
+
+async function postJson(url, body, headers = {}) {
+    const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headers },
+        body: JSON.stringify(body),
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch { /* رد مش JSON */ }
+    return { ok: res.ok, status: res.status, data, text };
+}
+
+function geminiText(data) {
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    return parts.map((p) => p?.text || '').join('').trim();
+}
+
+function openAiText(data) {
+    return (data?.choices?.[0]?.message?.content || '').trim();
+}
+
+// نداء واحد لمزوّد. بيرجع {ok, text, error, provider, model}.
+async function ask(providerId, { system = '', prompt = '', model } = {}) {
+    const provider = PROVIDERS[providerId];
+    if (!provider) return { ok: false, error: 'مزوّد غير معروف', provider: providerId };
+    const key = getKey(providerId);
+    if (!key) return { ok: false, error: 'مفيش مفتاح محفوظ للمزوّد ده', provider: providerId };
+
+    const useModel = model || provider.model;
+
+    try {
+        if (providerId === 'gemini') {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(useModel)}:generateContent?key=${encodeURIComponent(key)}`;
+            const { ok, status, data, text } = await postJson(url, {
+                systemInstruction: system ? { parts: [{ text: system }] } : undefined,
+                contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.7, maxOutputTokens: 900 },
+            });
+            if (!ok) return { ok: false, error: `Gemini رجّع ${status}: ${(data?.error?.message || text).slice(0, 200)}`, provider: providerId, model: useModel };
+            const out = geminiText(data);
+            return out
+                ? { ok: true, text: out, provider: providerId, model: useModel }
+                : { ok: false, error: 'رد فاضي من Gemini', provider: providerId, model: useModel };
+        }
+
+        const url = providerId === 'groq'
+            ? 'https://api.groq.com/openai/v1/chat/completions'
+            : 'https://api.mistral.ai/v1/chat/completions';
+        const messages = [];
+        if (system) messages.push({ role: 'system', content: system });
+        messages.push({ role: 'user', content: prompt });
+        const { ok, status, data, text } = await postJson(url, { model: useModel, messages, max_tokens: 900 }, {
+            Authorization: `Bearer ${key}`,
+        });
+        if (!ok) return { ok: false, error: `${provider.label} رجّع ${status}: ${(data?.error?.message || text).slice(0, 200)}`, provider: providerId, model: useModel };
+        const out = openAiText(data);
+        return out
+            ? { ok: true, text: out, provider: providerId, model: useModel }
+            : { ok: false, error: `رد فاضي من ${provider.label}`, provider: providerId, model: useModel };
+    } catch (error) {
+        return { ok: false, error: `مش قادر أوصل ${provider.label}: ${error.message}`, provider: providerId, model: useModel };
+    }
+}
+
+// فحص سريع للمفتاح قبل ما نعتمد المقعد: نداء صغير جدًا.
+async function verify(providerId) {
+    const result = await ask(providerId, { prompt: 'اكتب كلمة واحدة: تمام', system: 'ردّ بكلمة واحدة فقط.' });
+    return result.ok;
+}
+
+// نربطه بالنافذة عشان app.js (سكربت عادي) يقدر يستخدمه.
+window.DiwanEngine = { PROVIDERS, SEAT_KIND, getKey, setKey, clearKeys, keyStatus, ask, verify };
+
+</script>
+<script>
+// ديوان الكأس — المحرك المحلي: بيشتغل جوّه المتصفح من غير أي سيرفر.
+// البيانات (الجلسات، القرارات) والمفاتيح بتتخزن على جهاز المستخدم بس.
+(function () {
+    const STORE = 'diwan.local.v1';
+    const ENGINE = window.DiwanEngine;
+
+    const SEATS = [
+        { id: 'instinct', name: 'Instinct', role: 'R&D و CEO', specialty: 'المنسّق', provider: 'internal', model: 'منظومة الديوان', status: 'coordinator', brief: 'بيدير الجلسة ويجمّع التوصية' },
+        { id: 'gemini', name: 'Gemini', role: 'مستشار البحث والمعرفة', specialty: 'البحث والمعرفة', provider: 'google', model: 'gemini-3.5-flash-lite', key: 'gemini', brief: 'يتأكد من الحقائق ويحدد اللي ناقص' },
+        { id: 'groq', name: 'Groq', role: 'مستشار السرعة والتنفيذ', specialty: 'نماذج مفتوحة', provider: 'groq', model: 'openai/gpt-oss-120b', key: 'groq', brief: 'يشتغل على أسرع نموذج متاح ويراجع الأرقام' },
+        { id: 'mistral', name: 'Mistral', role: 'المستشار التقني', specialty: 'الجانب التقني', provider: 'mistral', model: 'mistral-small-latest', key: 'mistral', brief: 'الأدوات والتكلفة وأصعب عقبة عملية' },
+        { id: 'chatgpt', name: 'ChatGPT', role: 'مستشار التخطيط والتحليل', specialty: 'التحليل', provider: 'relay', model: 'عن طريق Instinct', status: 'relay', brief: 'التخطيط والتحليل — الرد بيوصل عن طريق Instinct' },
+        { id: 'claude', name: 'Claude', role: 'مستشار الإبداع والصياغة', specialty: 'الصياغة', provider: 'relay', model: 'عن طريق Instinct', status: 'relay', brief: 'الصياغة والزاوية الإبداعية — الرد بيوصل عن طريق Instinct' },
+        { id: 'video', name: 'فيديو / Flow', role: 'مستشار الفيديو', specialty: 'فيديو', provider: 'browser', model: 'Flow', status: 'browser', brief: 'الفيديو بيتعمل في المتصفح على حسابك' },
+        { id: 'voice', name: 'صوت / ElevenLabs', role: 'مستشار الصوت — بالمصري', specialty: 'الصوت', provider: 'tool', model: 'eleven_multilingual_v2', status: 'tool', brief: 'تعليق صوتي بالمصري + موسيقى. على الخطة المجانية: الموسيقى بتتولّد وتتسمع بس تنزيلها مقفول، والاستخدام غير تجاري.' },
+        { id: 'reviewer', name: 'Reviewer', role: 'مراجع مستقل', specialty: 'المراجعة', provider: 'i2i', model: 'قناة Instinct', status: 'unlinked', brief: 'مراجعة مستقلة والتحقق من المصادر — محتاج موافقته الشخصية' },
+    ];
+
+    const QUESTIONS = {
+        gemini: 'إيه المعلومات والحقائق اللي لازم نتأكد منها قبل التنفيذ؟ وإيه اللي ناقص؟ اختصر.',
+        groq: 'راجع الفكرة بسرعة: أقوى نقطة، وأضعف نقطة، وأول خطوة عملية. اختصر.',
+        mistral: 'إيه الجانب التقني: الأدوات، التكلفة التقريبية، وأصعب عقبة عملية؟ اختصر.',
+        chatgpt: 'رتّب الفكرة في خطة تنفيذ: الخطوات، الترتيب، والمخاطر. اختصر.',
+        claude: 'اكتب الزاوية الإبداعية للفكرة، وإيه اللي يخليها تلمس القارئ. اختصر.',
+    };
+
+    const SYSTEM = 'أنت مستشار في ديوان ملكي رقمي. ردّك بالعربي المصري، مختصر ومباشر، من غير مقدمات ولا مجاملات. '
+        + 'قاعدة صارمة: ممنوع تختلق أرقام أو إحصائيات أو أسماء كتب أو أسعار. أي رقم من غير مصدر مكتوب جنبه = مرفوض. '
+        + 'لو محتاج رقم قبل ما البيانات توصل، قول إنه ناقص وحدد مين المفروض يوفّره، ومتخمّنش.';
+
+    const now = () => new Date().toISOString();
+    const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
+
+    function blank() {
+        return { sessions: [], messages: [], decisions: [], activity: [] };
+    }
+
+    function load() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(STORE) || 'null');
+            return parsed && parsed.sessions ? parsed : blank();
+        } catch {
+            return blank();
+        }
+    }
+
+    function save(db) {
+        try { localStorage.setItem(STORE, JSON.stringify(db)); } catch { /* مساحة ممتلئة */ }
+    }
+
+    function members() {
+        return SEATS.map((seat) => {
+            let status = seat.status || 'offline';
+            if (seat.key) status = ENGINE && ENGINE.getKey(seat.key) ? 'online' : 'offline';
+            return { ...seat, status, active: true };
+        });
+    }
+
+    function readySeats(list) {
+        return list.filter((m) => m.key && m.status === 'online');
+    }
+
+    function pushMessage(db, session, { memberId, author, phase, body, relay }) {
+        const message = {
+            id: uid(), session_id: session.id, member_id: memberId, author,
+            phase, round: 0, body, relay: Boolean(relay), created_at: now(),
+        };
+        db.messages.push(message);
+        return message;
+    }
+
+    async function run(briefRaw) {
+        const brief = String(briefRaw || '').trim();
+        if (!brief) throw new Error('التكليف فاضي');
+        const db = load();
+        const session = { id: uid(), title: brief.slice(0, 60), brief, status: 'running', mode: 'live', created_at: now() };
+        db.sessions.unshift(session);
+        const list = members();
+        const ready = readySeats(list);
+        const relaySeats = list.filter((m) => m.status === 'relay');
+
+        pushMessage(db, session, { memberId: 'instinct', author: 'Instinct', phase: 'intake', body: brief });
+
+        if (!ready.length) {
+            const reason = 'مفيش مقعد واحد معاه مفتاح. حط مفتاح Gemini أو Groq أو Mistral من «إدارة الديوان» وهتشغّل جلسة حقيقية.';
+            pushMessage(db, session, { memberId: 'instinct', author: 'Instinct', phase: 'blocked', body: reason });
+            session.status = 'blocked';
+            save(db);
+            return { session, blocked: reason };
+        }
+
+        // ١. توزيع
+        for (const seat of ready) {
+            const question = QUESTIONS[seat.id] || `قدّم رأيك من زاوية ${seat.role}. اختصر.`;
+            pushMessage(db, session, {
+                memberId: 'instinct', author: 'Instinct', phase: 'assignment',
+                body: `توزيع على ${seat.name}: ${question}`,
+            });
+        }
+        for (const seat of relaySeats) {
+            pushMessage(db, session, {
+                memberId: 'instinct', author: 'Instinct', phase: 'assignment', relay: true,
+                body: `مقعد مُوصَّل — ${seat.name}: الرد مش بييجي من API مباشر. الطلب بيتبعت عن طريق Instinct، والرد بيتسجل هنا لما يوصل.`,
+            });
+        }
+        save(db);
+
+        // ٢. آراء حقيقية — نداءات مباشرة من المتصفح
+        const answers = [];
+        await Promise.all(ready.map(async (seat) => {
+            const question = QUESTIONS[seat.id] || `قدّم رأيك من زاوية ${seat.role}. اختصر.`;
+            const result = await ENGINE.ask(seat.key, { system: SYSTEM, prompt: `الفكرة: ${brief}\n\nسؤالك: ${question}` });
+            answers.push({ seat, question, result });
+        }));
+
+        // ترتيب ثابت عشان العرض يبقى مفهوم
+        answers.sort((a, b) => ready.findIndex((s) => s.id === a.seat.id) - ready.findIndex((s) => s.id === b.seat.id));
+
+        for (const { seat, result } of answers) {
+            if (result.ok) {
+                pushMessage(db, session, { memberId: seat.id, author: seat.name, phase: 'answer', body: result.text });
+            } else {
+                pushMessage(db, session, {
+                    memberId: seat.id, author: seat.name, phase: 'error',
+                    body: `النداء فشل: ${result.error}`,
+                });
+            }
+        }
+        save(db);
+
+        const good = answers.filter((a) => a.result.ok);
+
+        // ٣. نقاش: نموذج من المقاعد الشغالة يقرأ الآراء ويحدد نقاط الخلاف
+        if (good.length > 1) {
+            const judge = good[0].seat;
+            const digest = good.map((a) => `— ${a.seat.name}: ${a.result.text}`).join('\n');
+            const debate = await ENGINE.ask(judge.key, {
+                system: SYSTEM,
+                prompt: `دي آراء مجلسك في الفكرة: "${brief}"\n\n${digest}\n\nحدد باختصار: فين الاتفاق، وفين الخلاف الحقيقي، وإيه اللي محتاج قرار من صاحب الديوان. متكررش كلامهم.`,
+            });
+            if (debate.ok) {
+                pushMessage(db, session, { memberId: judge.id, author: `${judge.name} · إدارة النقاش`, phase: 'debate', body: debate.text });
+            }
+        }
+
+        // ٤. توصية Instinct — بتصيغ من نموذج شغّال، والاسم مكتوب صريح
+        const synthSeat = good[0] ? good[0].seat : ready[0];
+        const digest = good.length
+            ? good.map((a) => `— ${a.seat.name}: ${a.result.text}`).join('\n')
+            : 'مفيش آراء وصلت.';
+        const synth = await ENGINE.ask(synthSeat.key, {
+            system: SYSTEM,
+            prompt: `أنت Instinct، الرئيس التنفيذي ومسؤول البحث والتطوير في ديوان الكأس. `
+                + `جمعت آراء المجلس في: "${brief}"\n\n${digest}\n\n`
+                + 'اكتب توصية واحدة لصاحب الديوان: القرار المقترح، سبب واحد، أهم خطر، والخطوة اللي بعدها. '
+                + 'لو البيانات ناقصة قول إنها ناقصة ومتخمّنش أرقام. خمس سطور كتير.',
+        });
+        if (synth.ok) {
+            pushMessage(db, session, {
+                memberId: 'instinct', author: 'Instinct', phase: 'synthesis',
+                body: `${synth.text}\n\n— صياغة التوصية: ${synthSeat.name} بمفتاحك.`,
+            });
+            session.status = 'awaiting_review';
+            db.decisions.unshift({
+                id: uid(), session_id: session.id, title: session.title, body: synth.text,
+                status: 'pending', created_at: now(),
+            });
+            pushMessage(db, session, {
+                memberId: 'reviewer', author: 'النظام', phase: 'review_request',
+                body: 'طلب مراجعة اتجهّز لمقعد المراجعة. المقعد ده مش API: الطلب بيتبعت عبر قناة Instinct بعد ما المراجع يوافق بنفسه، ومقعد المراجعة يفضل غير مفعّل لحد موافقته.',
+            });
+        } else {
+            pushMessage(db, session, { memberId: 'instinct', author: 'Instinct', phase: 'error', body: `التوصية ما اتكتبتش: ${synth.error}` });
+            session.status = 'error';
+        }
+
+        db.activity.unshift({ kind: 'session', label: session.title, at: now() });
+        save(db);
+        return { session };
+    }
+
+    function latest(db) {
+        const session = db.sessions[0] || null;
+        if (!session) return null;
+        const messages = db.messages.filter((m) => m.session_id === session.id);
+        const decisions = db.decisions.filter((d) => d.session_id === session.id);
+        return { session, messages, tasks: [], decisions };
+    }
+
+    function state() {
+        const db = load();
+        return {
+            mode: { demo: false, label: 'تشغيل حقيقي — من متصفحك بمفاتيحك' },
+            members: members(),
+            latest: latest(db),
+            sessions: db.sessions.slice(0, 10),
+            decisions: db.decisions.slice(0, 20),
+            activity: db.activity.slice(0, 8),
+        };
+    }
+
+    function reset() {
+        localStorage.removeItem(STORE);
+    }
+
+    window.DiwanLocal = { state, run, reset, members };
+})();
 
 </script>
 <script type="module">
@@ -872,7 +1223,7 @@ const NAV = [
 
 const DISPLAY_ORDER = ['reviewer', 'voice', 'video', 'mistral', 'gemini', 'instinct', 'chatgpt', 'claude'];
 
-const PROVIDER_LABEL = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google', mistral: 'Mistral', internal: 'المنظومة', i2i: 'قناة Instinct', browser: 'متصفح' };
+const PROVIDER_LABEL = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google', mistral: 'Mistral', groq: 'Groq', internal: 'المنظومة', i2i: 'قناة Instinct', browser: 'متصفح', relay: 'عن طريق Instinct', tool: 'أداة صوت' };
 
 const STATUS = {
     online: { label: 'متصل', tone: 'ok', on: true },
@@ -883,6 +1234,8 @@ const STATUS = {
     unlinked: { label: 'غير مفعّل', tone: 'neutral', on: false },
     browser: { label: 'بالمتصفح', tone: 'neutral', on: false },
     pending: { label: 'قيد التجربة', tone: 'wait', on: false },
+    tool: { label: 'أداة صوت', tone: 'neutral', on: false },
+    relay: { label: 'مُوصَّل عبر Instinct', tone: 'wait', on: false },
     disabled: { label: 'موقوف', tone: 'off', on: false },
 };
 
@@ -907,6 +1260,8 @@ function statusReason(member) {
         case 'unlinked': return 'مقعد المراجع مستني موافقته الشخصية';
         case 'browser': return 'بيتفتح في المتصفح على حساب السلطان — مش API جوه الكود';
         case 'pending': return 'المقعد محجوز — التفاصيل بتوصل بعد التجربة';
+        case 'tool': return 'أداة صوت بمفتاح محفوظ — بتشتغل من السيرفر، مش مقعد نقاش';
+        case 'relay': return 'الرد بيوصل عن طريق Instinct — مش اتصال API مباشر';
         case 'disabled': return 'موقوف من الإعدادات';
         default: return '';
     }
@@ -925,6 +1280,20 @@ let thinking = false;
 
 function esc(value) {
     return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+const SESSION_STATUS = {
+    open: 'مفتوحة', running: 'شغّالة', awaiting_review: 'بانتظار المراجعة',
+    reviewed: 'اتعرضت على المراجعة', approved: 'معتمدة', rejected: 'مرفوضة',
+    blocked: 'متوقفة', closed: 'مقفولة', error: 'خطأ',
+};
+
+function plain(text) {
+    return String(text ?? '')
+        .replace(/\*\*([^*]+)\*\*/g, '$1')
+        .replace(/\*\*/g, '')
+        .replace(/`/g, '')
+        .replace(/^\s{0,3}#{1,6}\s+/gm, '');
 }
 
 function timeAgo(iso, short = false) {
@@ -951,6 +1320,8 @@ function providerMark(provider) {
 }
 
 const STATIC_DEMO = typeof window !== 'undefined' && Boolean(window.DI_WAN_DEMO_STATE);
+// وضع المتصفح: التطبيق بيشتغل بمفاتيح المستخدم من غير سيرفر.
+const LOCAL_MODE = typeof window !== 'undefined' && Boolean(window.DiwanLocal);
 
 async function api(path, options = {}) {
     const headers = { ...(options.headers || {}) };
@@ -963,6 +1334,14 @@ async function api(path, options = {}) {
 }
 
 async function refresh() {
+    if (LOCAL_MODE) {
+        state = window.DiwanLocal.state();
+        sessionId = sessionId || state.latest?.session?.id || null;
+        loadError = '';
+        loading = false;
+        render();
+        return;
+    }
     try {
         const res = await api('/api/state');
         if (res.status === 401) throw new Error('توكن الباك إند غلط أو ناقص');
@@ -1004,7 +1383,7 @@ function memberCard(member, { compact = false, index = 0 } = {}) {
         <div class="member-reveal">
             <span class="status tone-${st.tone}"><i class="dot"></i>${st.label}</span>
             <span class="member-last">${last ? timeAgo(last.at) : 'لا نشاط بعد'}</span>
-            ${last ? `<span class="member-snippet">${esc(last.text)}</span>` : `<span class="member-snippet">${esc(statusReason(member))}</span>`}
+            ${last ? `<span class="member-snippet">${esc(last.text)}</span>` : `<span class="member-snippet">${esc(member.brief || statusReason(member))}</span>`}
         </div>
     </article>`;
 }
@@ -1122,12 +1501,12 @@ function viewChamber() {
     const typing = thinking ? `<li class="msg typing"><span class="msg-head"><strong>Instinct</strong><em>يفكر</em></span><span class="dots"><i></i><i></i><i></i></span></li>` : '';
     const log = messages.length ? messages.map((m) => `<li class="msg phase-${m.phase}">
         <span class="msg-head"><strong>${esc(m.author)}</strong>${isDemo ? '<span class="sim-chip">محاكاة</span>' : ''}<em>${PHASE_LABEL[m.phase] || m.phase}</em><span class="msg-time">${timeAgo(m.created_at)}</span></span>
-        <span class="msg-body">${esc(m.body)}</span>
+        <span class="msg-body">${esc(plain(m.body))}</span>
     </li>`).join('') : '<li class="empty">مفيش جلسة بعد. اكتب تكليفك تحت وهيتفتح نقاش.</li>';
 
     return `<section class="chamber">
         <div class="block-head"><h2>غرفة النقاش</h2>
-            <span class="head-tags">${isDemo ? '<span class="sim-tag">جلسة تجريبية — محاكاة</span>' : ''}<span class="tag">${status || 'لا جلسة'}</span></span>
+            <span class="head-tags">${isDemo ? '<span class="sim-tag">جلسة تجريبية — محاكاة</span>' : ''}<span class="tag">${SESSION_STATUS[status] || status || 'لا جلسة'}</span></span>
         </div>
         <ol class="log">${log}${typing}</ol>
         <div class="review-row" ${status && ['awaiting_review', 'reviewed'].includes(status) ? '' : 'hidden'}>
@@ -1162,7 +1541,7 @@ function viewDecisions() {
             <h3>${esc(d.title)}</h3>
             <span class="status ${d.owner_approved ? 'tone-ok' : 'tone-wait'}"><i class="dot"></i>${d.owner_approved ? 'معتمد' : 'مستني موافقتك'}</span>
         </div>
-        <p class="decision-body">${esc(d.body)}</p>
+        <p class="decision-body">${esc(plain(d.body))}</p>
         ${d.objection ? `<div class="objection"><strong>اعتراض المراجع:</strong> ${esc(d.objection)}</div>` : '<p class="muted small">مفيش اعتراض مسجّل على القرار ده.</p>'}
         ${d.chief_response ? `<div class="objection ok"><strong>رد Instinct:</strong> ${esc(d.chief_response)}</div>` : ''}
     </article>`).join('') : '<p class="empty">مفيش قرارات بعد.</p>';
@@ -1217,6 +1596,25 @@ function viewArchive() {
     </section>`;
 }
 
+function keysPanel() {
+    const engine = window.DiwanEngine;
+    if (!engine) return '';
+    const rows = engine.keyStatus().map((p) => `<li class="mng-row">
+        <span class="mng-name">${esc(p.label)}<em>${esc(p.keyHint)}</em></span>
+        <span class="mng-meta">${p.hasKey ? 'مفتاح محفوظ على جهازك' : 'مفيش مفتاح'}</span>
+        <input class="field key-field" data-key="${p.id}" type="password" placeholder="${p.hasKey ? '•••••• محفوظ' : 'الصق المفتاح هنا'}" autocomplete="off" />
+        <button class="btn tiny" data-save-key="${p.id}">حفظ</button>
+        <button class="btn tiny ghost" data-clear-key="${p.id}">مسح</button>
+    </li>`).join('');
+    return `<section class="block">
+        <div class="block-head"><h2>مفاتيح المقاعد</h2><span class="muted">على جهازك بس</span></div>
+        <p class="muted small">المفاتيح بتتخزن في متصفحك (localStorage) وبتتبعت للمزوّد مباشرة وقت النداء. مش في الكود، مش في الريبو، ومش على أي سيرفر. تقدر تمسحها في أي وقت.</p>
+        <ul class="mng-list">${rows}</ul>
+        <p class="muted small" id="key-state"></p>
+        <p class="muted small">مقعد ChatGPT وClaude مش API هنا: الرد بيوصل عن طريق Instinct وبيبان في الجلسة إنه مُوصَّل.</p>
+    </section>`;
+}
+
 function viewManage() {
     const members = state?.members || [];
     const rows = members.map((m) => `<li class="mng-row">
@@ -1244,7 +1642,8 @@ function viewManage() {
         <ul class="mng-list">${rows}</ul>
     </section>
 
-    <section class="block">
+    ${LOCAL_MODE ? keysPanel() : ''}
+    <section class="block" ${LOCAL_MODE ? 'hidden' : ''}>
         <div class="block-head"><h2>الاتصال بالباك إند</h2></div>
         <p class="muted small">الواجهة صفحة ثابتة على GitHub Pages. الباك إند منفصل، والمفاتيح عنده بس. العنوان والتوكن بيتحفظوا على جهازك.</p>
         <form id="settings-form" class="form-row">
@@ -1331,6 +1730,7 @@ function render() {
 
 function bind(route) {
     bindComposer();
+    if (LOCAL_MODE) bindKeys();
     if (route === 'manage') bindManage();
     if (route === 'library') bindLibrary();
     if (route === 'chamber') {
@@ -1355,9 +1755,25 @@ function bindComposer() {
 async function startSession(briefRaw) {
     const brief = (briefRaw || '').trim();
     if (!brief) return;
-    if (STATIC_DEMO) {
+    if (STATIC_DEMO && !LOCAL_MODE) {
         const hint = $('compose-hint');
         if (hint) hint.textContent = 'دي نسخة عرض ثابتة من غير سيرفر — التشغيل الحقيقي محتاج السيرفر.';
+        return;
+    }
+    if (LOCAL_MODE) {
+        thinking = true;
+        if (location.hash !== '#/chamber') location.hash = '#/chamber';
+        render();
+        const hintLocal = $('compose-hint');
+        if (hintLocal) hintLocal.textContent = 'بيوزّع على المقاعد اللي معاها مفاتيح…';
+        try {
+            await window.DiwanLocal.run(brief);
+        } catch (error) {
+            if (hintLocal) hintLocal.textContent = `تعذّر: ${error.message}`;
+        } finally {
+            thinking = false;
+            await refresh();
+        }
         return;
     }
     thinking = true;
@@ -1393,6 +1809,25 @@ async function approveDecision() {
     if (!sessionId) return;
     await api(`/api/sessions/${sessionId}/approve`, { method: 'POST', body: JSON.stringify({ approved: true }) });
     await refresh();
+}
+
+function bindKeys() {
+    document.querySelectorAll('[data-save-key]').forEach((btn) => btn.addEventListener('click', () => {
+        const id = btn.dataset.saveKey;
+        const field = document.querySelector(`[data-key="${id}"]`);
+        const value = field ? field.value : '';
+        const ok = window.DiwanEngine.setKey(id, value);
+        if (field) field.value = '';
+        const note = $('key-state');
+        if (note) note.textContent = ok ? `اتحفظ مفتاح ${id} على جهازك.` : `مفيش مفتاح لـ ${id}.`;
+        refresh();
+    }));
+    document.querySelectorAll('[data-clear-key]').forEach((btn) => btn.addEventListener('click', () => {
+        window.DiwanEngine.setKey(btn.dataset.clearKey, '');
+        const note = $('key-state');
+        if (note) note.textContent = `اتمسح مفتاح ${btn.dataset.clearKey}.`;
+        refresh();
+    }));
 }
 
 function bindManage() {
