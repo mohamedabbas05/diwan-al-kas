@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ديوان الكأس | DIWAN AL-KAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Aref+Ruqaa:wght@700&family=Amiri:wght@700&family=El+Messiri:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #0a110d;
+    --bg-2: #0c1511;
+    --panel: #101a15;
+    --panel-2: #0d1611;
+    --line: rgba(198, 161, 91, 0.26);
+    --line-soft: rgba(198, 161, 91, 0.13);
+    --gold: #c6a15b;
+    --gold-lt: #e2c891;
+    --ivory: #f2e9d8;
+    --muted: rgba(242, 233, 216, 0.74);
+    --muted-2: rgba(242, 233, 216, 0.52);
+    --ok: #74c08f;
+    --busy: #d0a25a;
+    --wait: #b98b6a;
+    --owner: #d9b673;
+    --danger: #d98b74;
+    --ui: "IBM Plex Sans Arabic", "Alexandria", system-ui, sans-serif;
+    --display: "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    --script: "El Messiri", "Amiri", "Alexandria", sans-serif;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body {
+    background:
+        radial-gradient(1100px 600px at 78% -12%, rgba(198, 161, 91, 0.08), transparent 62%),
+        radial-gradient(900px 500px at 8% 112%, rgba(198, 161, 91, 0.055), transparent 62%),
+        linear-gradient(180deg, #0b130f 0%, #080e0a 100%);
+    color: var(--ivory);
+    font-family: var(--ui);
+    font-size: 14px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+svg { display: block; }
+
+/* الشريط الجانبي على الشمال: الشبكة LTR والتنسيق الداخلي RTL */
+.app {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr) 318px;
+    direction: ltr;
+    min-height: 100vh;
+}
+.sidebar, .main, .rail { direction: rtl; }
+
+/* ---------- الشريط الجانبي ---------- */
+.sidebar {
+    background: linear-gradient(180deg, #0b1410, #070d09);
+    border-right: 1px solid var(--line-soft);
+    padding: 20px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+.brand { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.brand-mark { color: var(--gold); }
+.brand-mark svg { width: 56px; height: 25px; }
+.brand-word { font-family: var(--script); font-size: 26px; line-height: 1.35; color: var(--ivory); }
+.brand-sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+.nav { display: flex; flex-direction: column; gap: 3px; }
+.nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 11px; border-radius: 8px;
+    color: var(--muted); font-size: 12.5px;
+    border: 1px solid transparent;
+    transition: background 160ms ease, color 160ms ease;
+}
+.nav-item svg { width: 17px; height: 17px; flex: none; }
+.nav-item:hover { color: var(--ivory); background: rgba(198, 161, 91, 0.06); }
+.nav-item.is-active {
+    color: #16231c;
+    background: linear-gradient(180deg, #e6cd97, #c6a15b);
+    border-color: #e6cd97;
+    font-weight: 600;
+}
+.nav-item.is-active svg { stroke: #16231c; }
+
+.sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.panel { border: 1px solid var(--line-soft); border-radius: var(--radius); background: var(--panel-2); padding: 11px 12px; }
+.panel-title { margin: 0 0 8px; font-family: var(--display); font-size: 12px; color: var(--gold-lt); font-weight: 600; }
+.quick { display: flex; flex-direction: column; gap: 6px; }
+.quick-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 9px; border-radius: 7px; font-size: 11.5px;
+    border: 1px solid var(--line-soft); color: var(--ivory);
+    background: rgba(255, 255, 255, 0.015);
+}
+.quick-item:hover { border-color: var(--line); color: var(--gold-lt); }
+.q-ico { color: var(--gold); font-size: 12px; }
+.quote { margin: 0; font-family: var(--script); font-size: 14px; color: var(--gold-lt); text-align: center; line-height: 1.6; }
+
+/* ---------- المتن ---------- */
+.main { padding: 18px 24px 46px; min-width: 0; }
+.banner { border-radius: var(--radius); padding: 10px 14px; margin-bottom: 12px; font-size: 12.5px; }
+.banner.is-error { border: 1px solid rgba(217, 139, 116, 0.45); background: rgba(217, 139, 116, 0.08); color: #f0c4b6; }
+.banner a { color: var(--gold-lt); text-decoration: underline; }
+
+.hero { text-align: center; padding: 4px 0 2px; }
+.hero-crown { color: var(--gold); display: block; }
+.hero-crown svg { width: 86px; height: 32px; margin: 0 auto; }
+.wordmark {
+    font-family: var(--script);
+    font-size: clamp(40px, 5.4vw, 64px);
+    line-height: 1.2;
+    margin: 0;
+    color: var(--ivory);
+    font-weight: 700;
+}
+.hero-sub {
+    margin: 2px 0 0; font-size: 12px; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 12px;
+}
+.hero-sub::before, .hero-sub::after {
+    content: ''; width: 58px; height: 1px;
+    background: linear-gradient(to left, transparent, var(--line), transparent);
+}
+
+.block { margin-top: 18px; }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.block-head h2 { font-family: var(--display); font-size: 16px; font-weight: 600; margin: 0; }
+.link { font-size: 11.5px; color: var(--gold); }
+.muted { color: var(--muted); }
+.small { font-size: 11.5px; }
+
+/* ---------- بطاقات الأعضاء ---------- */
+.members { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
+.member-card {
+    position: relative;
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.008));
+    padding: 16px 8px 10px;
+    text-align: center;
+    transition: border-color 180ms ease, transform 180ms ease;
+}
+.member-card:hover { border-color: var(--line); transform: translateY(-1px); }
+.member-card.is-on { border-color: rgba(198, 161, 91, 0.34); }
+.member-card.is-chief {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 1px rgba(198, 161, 91, 0.25) inset, 0 6px 18px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(180deg, rgba(198, 161, 91, 0.12), rgba(198, 161, 91, 0.02));
+}
+.presence { position: absolute; top: 8px; left: 8px; width: 7px; height: 7px; border-radius: 50%; }
+.presence.on { background: var(--ok); box-shadow: 0 0 0 3px rgba(116, 192, 143, 0.12); }
+.presence.off { background: rgba(217, 139, 116, 0.8); }
+.card-crown { position: absolute; top: -9px; inset-inline: 0; display: flex; justify-content: center; color: var(--gold); }
+.card-crown svg { width: 30px; height: 13px; background: var(--bg-2); padding: 0 4px; border-radius: 4px; }
+.portrait {
+    width: 52px; height: 60px; margin: 2px auto 8px;
+    border-radius: 26px 26px 6px 6px;
+    display: grid; place-items: center;
+    color: var(--gold);
+    border: 1px solid var(--line);
+    background:
+        radial-gradient(circle at 50% 22%, rgba(198, 161, 91, 0.22), transparent 62%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.3));
+}
+.portrait svg { width: 26px; height: 26px; }
+.member-name { margin: 0; font-size: 12.5px; font-weight: 600; }
+.member-role { margin: 1px 0 0; font-size: 10px; color: var(--muted); line-height: 1.5; }
+.member-specialty { margin: 5px 0 0; font-size: 9.5px; color: var(--muted-2); line-height: 1.5; }
+.member-foot { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line-soft); }
+.member-last { font-size: 9px; color: var(--muted-2); }
+
+.status { display: inline-flex; align-items: center; gap: 4px; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; flex: none; }
+.status.tone-ok .dot { background: var(--ok); }
+.status.tone-off .dot { background: var(--danger); }
+.status.tone-busy .dot { background: var(--busy); }
+.status.tone-wait .dot { background: var(--wait); }
+.status.tone-owner { color: var(--owner); }
+.status.tone-owner .dot { background: var(--owner); }
+
+/* ---------- حقل الكتابة ---------- */
+.compose-wrap { margin-top: 18px; }
+.composer {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 5px 6px 5px 5px;
+}
+.field {
+    flex: 1; min-width: 0; height: 42px;
+    background: transparent; color: var(--ivory);
+    border: 0; padding: 0 8px;
+    font-family: inherit; font-size: 12.5px;
+}
+.field::placeholder { color: var(--muted-2); }
+.field:focus { outline: none; }
+select.field, .form-row .field, .form-grid .field {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--line-soft); border-radius: 8px; padding: 0 12px;
+}
+.attach {
+    width: 36px; height: 36px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; cursor: not-allowed;
+    background: transparent; border: 1px solid var(--line-soft); color: var(--muted-2);
+}
+.attach svg { width: 17px; height: 17px; }
+.send-btn {
+    width: 40px; height: 40px; border-radius: 50%; flex: none; cursor: pointer;
+    display: grid; place-items: center;
+    background: linear-gradient(180deg, #e6cd97, #c6a15b);
+    border: 1px solid #e6cd97; color: #16231c;
+}
+.send-btn svg { width: 19px; height: 19px; }
+.send-btn:disabled { opacity: 0.6; cursor: progress; }
+.btn {
+    height: 40px; padding: 0 18px; border-radius: 8px; cursor: pointer;
+    background: linear-gradient(180deg, #e6cd97, #c6a15b); color: #16231c;
+    border: 1px solid #e6cd97; font-family: inherit; font-size: 12.5px; font-weight: 600;
+}
+.btn:hover { filter: brightness(1.05); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn.ghost { background: transparent; color: var(--gold-lt); border-color: var(--line); }
+.btn.tiny { height: 30px; padding: 0 12px; font-size: 11px; }
+.compose-hint { margin: 7px 0 0; font-size: 10.5px; color: var(--muted-2); text-align: center; }
+
+.final-strip {
+    margin-top: 12px; display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: linear-gradient(180deg, rgba(198, 161, 91, 0.09), rgba(198, 161, 91, 0.02));
+    padding: 10px 14px;
+}
+.final-strip-ico { color: var(--gold); font-size: 16px; }
+.final-strip-text { display: flex; flex-direction: column; line-height: 1.5; }
+.final-strip-text strong { font-size: 12px; color: var(--gold-lt); }
+.final-strip-text span { font-size: 10.5px; color: var(--muted); }
+.final-strip-arrow { margin-inline-start: auto; color: var(--gold); }
+
+/* ---------- الشريط الأيمن ---------- */
+.rail { border-left: 1px solid var(--line-soft); background: rgba(7, 14, 9, 0.55); padding: 16px 14px 40px; }
+.owner-card {
+    display: flex; align-items: center; gap: 9px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 9px 10px; margin-bottom: 12px;
+}
+.owner-avatar {
+    width: 34px; height: 34px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; font-size: 13px; color: var(--gold-lt);
+    background: radial-gradient(circle at 40% 30%, #2a3a2f, #16221b);
+    border: 1px solid var(--line);
+}
+.owner-meta { display: flex; flex-direction: column; line-height: 1.35; }
+.owner-role { font-size: 9.5px; color: var(--muted-2); }
+.owner-name { font-size: 12.5px; color: var(--gold-lt); font-weight: 600; }
+.pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--line-soft); border-radius: 999px;
+    padding: 4px 9px; font-size: 10px; margin-inline-start: auto;
+}
+.pill.is-off .dot { background: var(--danger); }
+
+.activity { }
+.act-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.act-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.act-mark { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-soft); color: var(--gold); }
+.act-mark svg { width: 15px; height: 15px; }
+.act-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.act-body strong { font-size: 11.5px; font-weight: 600; }
+.act-body span { font-size: 10.5px; color: var(--muted); line-height: 1.6; }
+.act-time { font-size: 9px; color: var(--muted-2); white-space: nowrap; }
+
+/* ---------- الغرفة ---------- */
+.log { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 11px; max-height: 58vh; overflow-y: auto; }
+.msg { border-inline-start: 2px solid var(--line-soft); padding-inline-start: 11px; display: flex; flex-direction: column; gap: 3px; }
+.msg-head { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--gold-lt); }
+.msg-head em { font-style: normal; color: var(--muted-2); }
+.msg-time { color: var(--muted-2); font-size: 9.5px; margin-inline-start: auto; }
+.msg-body { font-size: 12.5px; line-height: 1.85; }
+.msg.phase-synthesis { border-inline-start-color: var(--gold); }
+.msg.phase-blocked .msg-body, .msg.phase-error .msg-body { color: #e8b6a4; }
+.msg.phase-review .msg-body { color: var(--gold-lt); }
+.review-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.tag { font-size: 10.5px; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+
+/* ---------- التكليفات ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.task-row { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 10px; align-items: start; border: 1px solid var(--line-soft); border-radius: 8px; padding: 11px 12px; }
+.task-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; background: var(--muted-2); }
+.task-dot.assigned, .task-dot.working { background: var(--busy); }
+.task-dot.answered { background: var(--ok); }
+.task-dot.failed { background: var(--danger); }
+.task-body { display: flex; flex-direction: column; gap: 2px; }
+.task-body strong { font-size: 12.5px; font-weight: 600; }
+.task-result { font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+/* ---------- القرارات ---------- */
+.decision { border: 1px solid var(--line-soft); border-radius: var(--radius); padding: 13px 14px; margin-bottom: 12px; background: var(--panel-2); }
+.decision-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.decision-head h3 { margin: 0; font-size: 13.5px; font-family: var(--display); font-weight: 600; }
+.decision-body { font-size: 12px; line-height: 1.85; white-space: pre-wrap; }
+.objection { border-inline-start: 2px solid var(--danger); padding-inline-start: 10px; font-size: 11.5px; color: #e8b6a4; margin-top: 8px; }
+.objection.ok { border-inline-start-color: var(--ok); color: #b9dcc8; }
+
+/* ---------- المكتبة والإدارة ---------- */
+.form-row, .form-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.kn-list, .mng-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.kn-row { border: 1px solid var(--line-soft); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; }
+.mng-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto auto; gap: 10px; align-items: center; border: 1px solid var(--line-soft); border-radius: 8px; padding: 9px 12px; }
+.mng-name { display: flex; flex-direction: column; font-size: 12.5px; }
+.mng-name em { font-style: normal; font-size: 10.5px; color: var(--muted); }
+.mng-meta { font-size: 10.5px; color: var(--muted-2); }
+
+/* ---------- حالات ---------- */
+.empty { color: var(--muted-2); font-size: 11.5px; list-style: none; }
+.skeleton { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; }
+.sk-line { height: 14px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); }
+.sk-line.w40 { width: 40%; } .sk-line.w60 { width: 60%; } .sk-line.w70 { width: 70%; }
+.sk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.sk-card { height: 168px; border-radius: var(--radius); background: rgba(255, 255, 255, 0.035); }
+
+/* ---------- الموبايل ---------- */
+@media (max-width: 1240px) {
+    .app { grid-template-columns: 220px minmax(0, 1fr); }
+    .rail { display: none; }
+    .members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+    .members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+    .app { grid-template-columns: minmax(0, 1fr); align-content: start; }
+    .sidebar {
+        position: static; height: auto; padding: 14px 12px;
+        border-right: 0; border-bottom: 1px solid var(--line-soft);
+    }
+    .brand { flex-direction: row; justify-content: center; gap: 8px; }
+    .brand-word { font-size: 22px; }
+    .brand-sub { display: none; }
+    .nav { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; margin-top: 6px; }
+    .nav-item { white-space: nowrap; padding: 7px 10px; }
+    .nav-item span { font-size: 11.5px; }
+    .sidebar-foot { display: none; }
+    .main { padding: 14px 13px 40px; }
+    .wordmark { font-size: 40px; }
+    .hero-sub::before, .hero-sub::after { width: 34px; }
+    .members { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .portrait { width: 44px; height: 52px; }
+    .member-role { font-size: 9.5px; }
+    .mng-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+}
+@media (max-width: 430px) {
+    .members { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wordmark { font-size: 34px; }
+    .hero-crown svg { width: 66px; height: 25px; }
+}
+
+/* ---------- حركة هادئة ---------- */
+@keyframes riseIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(116, 192, 143, 0.35); } 55% { box-shadow: 0 0 0 5px rgba(116, 192, 143, 0); } }
+@keyframes sheen { 0%, 86%, 100% { background-position: -180% 0; } 92% { background-position: 180% 0; } }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+
+.view { animation: fadeIn 280ms ease both; }
+.hero, .block-head { animation: riseIn 420ms ease both; }
+.member-card { animation: riseIn 460ms ease both; animation-delay: calc(var(--i, 0) * 55ms + 60ms); }
+.act-list li { animation: riseIn 320ms ease both; }
+
+.wordmark { position: relative; }
+.wordmark::after {
+    content: attr(data-text);
+    position: absolute; inset: 0;
+    background: linear-gradient(100deg, transparent 38%, rgba(255, 244, 214, 0.85) 50%, transparent 62%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation: sheen 9s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.presence.on { animation: pulse 2.8s ease-in-out infinite; }
+
+.member-card { transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+.member-card:hover, .member-card:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.member-snippet {
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height 240ms ease, opacity 240ms ease, margin 240ms ease;
+    margin: 0; font-size: 9.5px; color: var(--muted-2); line-height: 1.6; text-align: start;
+}
+.member-card:hover .member-snippet, .member-card:focus-within .member-snippet {
+    max-height: 46px; opacity: 1; margin-top: 6px;
+}
+
+.act-list li.empty { display: block; animation: none; color: var(--muted-2); font-size: 11px; }
+
+.typing .dots { display: inline-flex; gap: 4px; padding: 4px 0; }
+.typing .dots i {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--gold);
+    display: inline-block; animation: blink 1.3s infinite ease-in-out;
+}
+.typing .dots i:nth-child(2) { animation-delay: 0.16s; }
+.typing .dots i:nth-child(3) { animation-delay: 0.32s; }
+
+.nav-item, .quick-item, .btn, .send-btn, .final-strip { transition: background 180ms ease, border-color 180ms ease, color 180ms ease, filter 180ms ease; }
+.final-strip-arrow svg { width: 16px; height: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+    .member-snippet { max-height: none; opacity: 1; margin-top: 6px; }
+}
+
+/* ---------- محاذاة الموك-اب ---------- */
+.topline { display: flex; align-items: center; justify-content: flex-start; margin-bottom: 2px; }
+.presence-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 15px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, 0.025);
+    font-size: 11px; color: var(--ivory-dim); letter-spacing: 0.2px;
+}
+.presence-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+.hero { padding: 6px 0 2px; }
+.hero-sub {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    font-size: 12px; color: var(--muted-2);
+}
+.hero-sub::before, .hero-sub::after {
+    content: ''; height: 1px; width: 74px;
+    background: linear-gradient(90deg, transparent, rgba(200, 168, 102, 0.45));
+}
+.hero-sub::after { background: linear-gradient(90deg, rgba(200, 168, 102, 0.45), transparent); }
+
+.divider { display: flex; align-items: center; gap: 18px; margin: 20px 0 14px; }
+.divider h2 { font-family: var(--display); font-size: 15px; font-weight: 600; color: var(--ivory); white-space: nowrap; }
+.divider::before, .divider::after { content: ''; height: 1px; flex: 1; }
+.divider::before { background: linear-gradient(90deg, transparent, rgba(200, 168, 102, 0.3)); }
+.divider::after { background: linear-gradient(90deg, rgba(200, 168, 102, 0.3), transparent); }
+
+.members { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+
+.member-card {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    gap: 5px; padding: 22px 8px 14px; min-height: 178px;
+    border: 1px solid rgba(200, 168, 102, 0.16);
+    border-radius: 46px 46px 10px 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.22));
+}
+.member-card .presence { position: absolute; top: 12px; inset-inline-end: 14px; width: 6px; height: 6px; border-radius: 50%; }
+.member-card .presence.on { background: #6fbf8c; }
+.member-card .presence.off { background: #a4483f; }
+.member-card .portrait { margin-top: 6px; }
+.member-name { font-size: 12.5px; font-weight: 600; color: var(--ivory); margin: 4px 0 0; }
+.member-role { font-size: 9.5px; color: var(--muted-2); text-align: center; line-height: 1.5; margin: 0; }
+.member-card.is-chief { border-color: var(--gold); box-shadow: 0 0 22px rgba(200, 168, 102, 0.16), inset 0 0 0 1px rgba(200, 168, 102, 0.25); }
+.member-card.is-chief .member-role { color: var(--gold); }
+.member-card.is-chief .portrait { color: var(--gold); }
+
+.member-reveal {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height 260ms ease, opacity 220ms ease, margin 260ms ease;
+}
+.member-card:hover .member-reveal, .member-card:focus-visible .member-reveal, .member-card:focus-within .member-reveal {
+    max-height: 70px; opacity: 1; margin-top: 6px;
+}
+.member-reveal .status { font-size: 9px; }
+.member-last { font-size: 9px; color: var(--muted-2); }
+.member-snippet {
+    font-size: 9px; color: var(--muted); text-align: center; line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.bottom-band { display: grid; grid-template-columns: 1fr 236px; gap: 14px; align-items: stretch; margin-top: 20px; }
+.compose-wrap { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.quill { color: var(--gold); opacity: 0.8; display: inline-flex; }
+.quill svg { width: 20px; height: 20px; }
+
+.parchment {
+    background: linear-gradient(155deg, #ece0c2 0%, #ddcba4 55%, #cdb68c 100%);
+    color: #3b2b13; border: 1px solid #b1935c; border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+    padding: 12px 13px;
+}
+.parchment-title { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-size: 12.5px; font-weight: 600; margin: 0 0 9px; }
+.quick-card .q-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 9px; margin-bottom: 6px; border-radius: 7px;
+    border: 1px solid rgba(90, 68, 34, 0.28); background: rgba(255, 255, 255, 0.28);
+    font-size: 10.5px; color: #3b2b13; text-decoration: none;
+    transition: background 160ms ease, border-color 160ms ease;
+}
+.quick-card .q-row:last-child { margin-bottom: 0; }
+.quick-card .q-row:hover { background: rgba(255, 255, 255, 0.55); border-color: #8c6f3c; }
+.q-ico { font-size: 11px; color: #6b5225; }
+.bolt { color: #8c6f3c; }
+
+.parchment.final .final-head { display: flex; align-items: center; justify-content: space-between; }
+.parchment.final .final-ico { font-size: 15px; color: #6b5225; }
+.parchment.final .final-text { font-family: var(--display); font-size: 12.5px; font-weight: 600; margin: 6px 0 3px; }
+.parchment.final .final-sub { font-size: 9.5px; line-height: 1.6; margin: 0 0 8px; color: #5b4525; }
+.parchment.final .final-link { font-size: 10px; color: #6b5225; text-decoration: underline; }
+
+.ornament { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 18px 0 4px; }
+.ornament span { height: 1px; width: 120px; background: linear-gradient(90deg, transparent, rgba(200, 168, 102, 0.35)); }
+.ornament span:last-child { background: linear-gradient(90deg, rgba(200, 168, 102, 0.35), transparent); }
+.ornament i { width: 5px; height: 5px; transform: rotate(45deg); border: 1px solid rgba(200, 168, 102, 0.6); }
+
+.sidebar-foot { padding-bottom: 18px; }
+.foot-orn { display: block; color: var(--gold); opacity: 0.55; font-size: 10px; margin-bottom: 6px; }
+.quote { font-family: var(--display); font-size: 11.5px; color: var(--muted-2); line-height: 1.7; margin: 0; }
+
+/* ---------- ضبط المقاس ليملأ الشاشة زي الموك-اب ---------- */
+.app { min-height: 100vh; }
+.main { display: flex; flex-direction: column; }
+.main .view { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.rail { display: flex; flex-direction: column; gap: 14px; }
+.rail .owner-card { margin-bottom: 0; }
+.rail .owner-card .pill { display: none; }
+.parchment.final { margin-top: auto; }
+
+.wordmark { font-size: clamp(46px, 6.6vw, 88px); }
+.hero-crown svg { width: 104px; height: 40px; }
+.hero { padding: 10px 0 4px; }
+.hero-sub { margin-top: 4px; font-size: 12.5px; }
+
+.members { gap: 11px; }
+.member-card { min-height: 208px; padding: 26px 8px 16px; }
+.member-card .portrait { width: 54px; height: 62px; }
+.member-card .portrait svg { width: 26px; height: 26px; }
+.member-name { font-size: 13.5px; }
+.member-role { font-size: 10px; }
+.member-card .presence { right: 15px; left: auto; }
+.member-card .presence.off { background: #6f6a5c; }
+
+.bottom-band { margin-top: 26px; grid-template-columns: 1fr 250px; gap: 16px; }
+.ornament { margin-top: auto; padding-top: 26px; }
+
+@media (max-width: 900px) {
+    .wordmark { font-size: clamp(40px, 7vw, 60px); }
+    .member-card { min-height: 196px; }
+    .bottom-band { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+    .rail { display: none; }
+    .wordmark { font-size: clamp(38px, 10vw, 52px); }
+    .hero-crown svg { width: 78px; height: 30px; }
+    .member-card { min-height: 186px; padding: 22px 6px 14px; }
+    .member-card .portrait { width: 46px; height: 54px; }
+}
+@media (max-width: 430px) {
+    .wordmark { font-size: 34px; }
+    .member-card { min-height: 172px; }
+    .member-name { font-size: 12.5px; }
+    .member-role { font-size: 9.5px; }
+}
+
+/* ---------- شبكة البطاقات + الموبايل ---------- */
+.members { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.composer { width: 100%; }
+.composer .field { min-width: 0; flex: 1; }
+.mobile-only { display: none; }
+
+@media (max-width: 1180px) {
+    .members { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .member-card { min-height: 190px; }
+}
+@media (max-width: 860px) {
+    .mobile-only { display: block; margin-top: 16px; }
+    .main { padding: 12px 12px 30px; }
+    .members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .member-card { min-height: 176px; }
+    .bottom-band { gap: 12px; margin-top: 18px; }
+    .composer { padding: 6px; }
+    .quick-card .q-row { font-size: 11px; }
+}
+@media (max-width: 430px) {
+    .member-card { min-height: 168px; padding: 20px 5px 12px; }
+    .member-card .portrait { width: 44px; height: 52px; }
+    .member-card .portrait svg { width: 22px; height: 22px; }
+    .member-name { font-size: 12px; }
+    .member-role { font-size: 9px; }
+    .presence-pill { font-size: 10px; padding: 6px 11px; }
+}
+
+/* ---------- تلميع أخير ---------- */
+.member-card { min-height: 182px; padding: 24px 8px 14px; overflow: hidden; }
+.member-card .portrait { width: 58px; height: 66px; }
+.member-card .portrait svg { width: 27px; height: 27px; }
+.member-card .presence { width: 7px; height: 7px; top: 14px; right: 16px; }
+
+.member-reveal {
+    position: absolute; inset-inline: 0; bottom: 0;
+    padding: 8px 6px 9px; margin: 0; max-height: none; opacity: 0;
+    background: linear-gradient(180deg, rgba(8, 15, 10, 0.0), rgba(8, 15, 10, 0.96) 42%);
+    transform: translateY(8px);
+    transition: opacity 200ms ease, transform 200ms ease;
+    pointer-events: none;
+}
+.member-card:hover .member-reveal, .member-card:focus-visible .member-reveal, .member-card:focus-within .member-reveal {
+    opacity: 1; transform: none; margin-top: 0;
+}
+
+.hero { position: relative; }
+.hero::before {
+    content: ''; position: absolute; inset: -30px 6% 0;
+    background: radial-gradient(ellipse at 50% 45%, rgba(200, 168, 102, 0.09), transparent 68%);
+    pointer-events: none;
+}
+
+@media (max-width: 860px) {
+    .nav { flex-wrap: wrap; overflow: visible; justify-content: center; row-gap: 5px; }
+    .nav-item { padding: 6px 9px; }
+    .member-card { min-height: 158px; padding: 18px 6px 12px; }
+    .member-card .portrait { width: 46px; height: 54px; }
+    .member-card .presence { top: 11px; right: 12px; }
+    .wordmark { font-size: clamp(34px, 9vw, 46px); }
+}
+@media (max-width: 430px) {
+    .member-card { min-height: 148px; }
+    .member-card .portrait { width: 42px; height: 50px; }
+}
+
+/* ---------- تثبيت الشريط السفلي والقرار في مكانه ---------- */
+.bottom-band { margin-top: auto; }
+.ornament { padding-top: 20px; margin-top: 0; }
+.composer { padding: 9px 10px; }
+.composer .send-btn { width: 38px; height: 38px; }
+#rail-body { display: flex; flex-direction: column; gap: 14px; flex: 1; min-height: 0; }
+.parchment.final { margin-top: auto; }
+@media (max-width: 900px) {
+    .bottom-band { margin-top: 22px; }
+}
+
+/* ---------- ضبط أخير للشريط السفلي ---------- */
+.bottom-band { align-items: end; }
+.compose-wrap { justify-content: flex-end; }
+.hero { padding: 18px 0 6px; }
+.member-card { min-height: 196px; }
+.member-card .portrait { width: 62px; height: 70px; }
+.member-card .portrait svg { width: 28px; height: 28px; }
+.divider { margin: 24px 0 16px; }
+
+/* ---------- بورتريهات ---------- */
+.portrait {
+    width: 76px; height: 92px; border-radius: 40px 40px 10px 10px;
+    overflow: hidden; display: grid; place-items: center;
+    border: 1px solid rgba(200, 168, 102, 0.35);
+    background: #0d1a12; box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.6);
+}
+.portrait img.mark { width: 54%; height: auto; object-fit: contain; display: block; filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.55)); }
+.portrait img.mark-wide { width: 84%; }
+.member-card.is-chief .portrait img.mark { filter: drop-shadow(0 0 7px rgba(216, 185, 120, 0.45)); }
+.member-card.is-chief .portrait { border-color: var(--gold); box-shadow: 0 0 16px rgba(200, 168, 102, 0.28), inset 0 0 18px rgba(0, 0, 0, 0.6); }
+
+/* الحالة الصادقة */
+.status.tone-neutral { color: #a9a390; }
+.status.tone-neutral .dot { background: #8c8674; }
+.presence-pill.is-off { border-color: rgba(200, 168, 102, 0.35); color: var(--gold-lt); }
+.presence-pill .dot.off { background: #8c8674; }
+.member-card .presence.off { background: #6f6a5c; }
+.member-card .presence.on { background: #6fbf8c; }
+
+/* ---------- ملء الفراغ ---------- */
+.main .view { justify-content: flex-start; }
+.members { flex: 1 1 auto; align-items: stretch; }
+.member-card { justify-content: flex-start; }
+.member-card .portrait { margin-top: 4px; }
+.bottom-band { flex: none; }
+
+/* ---------- غرفة النقاش: رسائل فوق وخانة تحت ---------- */
+.chamber { display: flex; flex-direction: column; flex: 1; min-height: 0; gap: 10px; }
+.chamber .log {
+    flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto;
+    margin: 0; padding: 4px 2px 10px;
+    display: flex; flex-direction: column; gap: 14px;
+}
+.chamber .log .msg:first-child { margin-top: 0; }
+.compose-dock { position: sticky; bottom: 0; padding-top: 8px; background: linear-gradient(180deg, transparent, rgba(9, 16, 11, 0.92) 30%); }
+
+/* توسيط محتوى الكارت في المساحة الطويلة */
+.member-card { justify-content: center; }
+.member-card .member-name { margin-top: 10px; }
+
+/* كروت بطول طبيعي + توسيط الكتلة كلها */
+.members { flex: 0 0 auto; }
+.member-card { min-height: 252px; justify-content: center; }
+.member-card .portrait { width: 84px; height: 100px; }
+.main .view.is-center { justify-content: center; }
+@media (max-width: 900px) {
+    .member-card { min-height: 186px; }
+    .member-card .portrait { width: 62px; height: 74px; }
+}
+
+/* ---------- وسم المحاكاة ---------- */
+.mode-banner {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    border: 1px solid rgba(214, 168, 88, 0.5); border-radius: 10px;
+    background: linear-gradient(90deg, rgba(214, 168, 88, 0.14), rgba(214, 168, 88, 0.05));
+    color: #f0dcb4; padding: 9px 13px; margin-bottom: 12px; font-size: 11.5px; line-height: 1.6;
+}
+.mode-banner strong { font-size: 12px; color: #ffe9bf; }
+.mode-banner span { color: #d9c9a8; }
+.sim-tag {
+    font-size: 10px; padding: 4px 9px; border-radius: 999px;
+    border: 1px solid rgba(214, 168, 88, 0.6); background: rgba(214, 168, 88, 0.14);
+    color: #f0dcb4; white-space: nowrap;
+}
+.sim-chip {
+    font-size: 9px; padding: 1px 6px; border-radius: 4px; margin-inline-start: 4px;
+    border: 1px solid rgba(214, 168, 88, 0.5); color: #e8cf9e;
+}
+.head-tags { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---------- الأرشيف ---------- */
+.arc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.arc-row {
+    display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+    border: 1px solid rgba(200, 168, 102, 0.22); border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02);
+}
+.arc-name { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; font-size: 13px; color: #f1ead9; }
+.arc-name em { font-style: normal; font-size: 11px; color: #9c9682; }
+.arc-meta { font-size: 11px; color: #9c9682; white-space: nowrap; }
+.empty-state {
+    border: 1px dashed rgba(200, 168, 102, 0.35); border-radius: 12px; padding: 26px 20px;
+    text-align: center; background: rgba(255, 255, 255, 0.015);
+    display: grid; gap: 8px; justify-items: center;
+}
+.empty-state strong { color: #e6cf9a; font-size: 14px; }
+.empty-state p { margin: 0; max-width: 48ch; font-size: 12.5px; line-height: 1.85; color: #cfc7b2; }
+.arc-note {
+    margin-top: 14px; border: 1px solid rgba(214, 168, 88, 0.4); border-radius: 10px;
+    background: linear-gradient(90deg, rgba(214, 168, 88, 0.10), rgba(214, 168, 88, 0.03));
+    padding: 10px 13px; display: grid; gap: 4px;
+}
+.arc-note strong { font-size: 12px; color: #ffe9bf; }
+.arc-note span { font-size: 11.5px; line-height: 1.7; color: #d9c9a8; }
+@media (max-width: 900px) {
+    .arc-row { flex-wrap: wrap; gap: 8px; }
+    .arc-meta { width: 100%; }
+}
+
+/* ---------- صف المقاعد بعد إضافة الفيديو والصوت (٨ مقاعد) ---------- */
+.members.is-eight { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.members.is-eight .member-card { min-height: 232px; padding: 14px 5px 10px; }
+.members.is-eight .member-card .portrait { width: 62px; height: 74px; }
+.members.is-eight .member-card .portrait img.mark { width: 58%; }
+.members.is-eight .member-card .portrait img.mark-wide { width: 86%; }
+.members.is-eight .member-name { font-size: 12.5px; }
+.members.is-eight .member-role { font-size: 9.5px; line-height: 1.5; }
+@media (max-width: 1180px) {
+    .members.is-eight { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .members.is-eight .member-card { min-height: 208px; }
+    .members.is-eight .member-card .portrait { width: 72px; height: 86px; }
+    .members.is-eight .member-role { font-size: 10.5px; }
+}
+@media (max-width: 900px) {
+    .members.is-eight { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .members.is-eight { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .members.is-eight .member-card { min-height: 178px; }
+    .members.is-eight .member-card .portrait { width: 54px; height: 64px; }
+}
+
+/* ---------- وضوح النصوص: أحجام وتباين أعلى ---------- */
+.member-role { color: #cdc4ae; }
+.members.is-eight .member-role { font-size: 10.5px; color: #cfc6b0; }
+.nav-item { font-size: 13px; }
+.brand-sub { color: rgba(242, 233, 216, 0.62); }
+.member-last, .act-time, .muted.small { color: rgba(242, 233, 216, 0.6); }
+.block-head .muted { font-size: 11.5px; }
+.status { font-size: 10.5px; }
+.member-name { color: #f6efe1; }
+.hero-sub { color: rgba(242, 233, 216, 0.68); font-size: 12.5px; }
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#/home" aria-label="ديوان الكأس">
+      <span class="brand-mark">
+        <svg viewBox="0 0 120 52" aria-hidden="true">
+          <path d="M42 38 L45 18 L53 27 L60 11 L67 27 L75 18 L78 38 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M40 43 H80" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="45" cy="18" r="1.6" fill="currentColor"/><circle cx="60" cy="11" r="1.9" fill="currentColor"/><circle cx="75" cy="18" r="1.6" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-word">ديوان الكأس</span>
+      <span class="brand-sub">مجلس العقول وصناعة القرار</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="أقسام الديوان"></nav>
+
+    <div class="sidebar-foot">
+      <span class="foot-orn" aria-hidden="true">✦</span>
+      <p class="quote">تعدُّد العقول… وتوحُّد الوجهة</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mode-banner" id="mode-banner" hidden></div>
+    <div class="banner" id="banner" hidden></div>
+    <div id="view" class="view"></div>
+  </main>
+
+  <aside class="rail">
+    <div class="owner-card">
+      <span class="owner-avatar" aria-hidden="true">ع</span>
+      <span class="owner-meta"><span class="owner-name">El Soltan</span><span class="owner-role">الأونر والفاوندر</span></span>
+      <span class="pill small" id="conn-pill"><i class="dot"></i><span id="conn-text">…</span></span>
+    </div>
+    <div id="rail-body"></div>
+  </aside>
+</div>
+<script>
+// حالة عرض ثابتة — بتتحمّل بس لما مفيش سيرفر (نسخة GitHub Pages).
+window.DI_WAN_DEMO_STATE = {"members": [{"id": "instinct", "name": "Instinct", "role": "CEO و R&D", "brief": "بيشغّل الشغل ويتابعه، وقبل أي قرار بيكلم الأونر ويتأكد إنه فهمه، ويقول رأيه بصراحة", "provider": "internal", "model": "orchestrator", "key_env": null, "status": "coordinator", "sort": 0, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "إدارة الديوان", "active": 1, "last_activity": {"at": "2026-12-24T23:30:38.431Z", "text": "١) الاتفاق: نبدأ بفيديو قصير.\n٢) الخلاف: القناة الأولى.\n٣) التوصية: فيديو ٣٠ ثانية + منشور.\n٤) محتاج قرارك: الميزانية.", "phase": "synthesis"}}, {"id": "chatgpt", "name": "ChatGPT", "role": "مستشار التخطيط والتحليل", "brief": "تفكيك المشكلة لخطوات قابلة للتنفيذ", "provider": "openai", "model": "gpt-4.1", "key_env": "OPENAI_API_KEY", "status": "offline", "sort": 10, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "التخطيط والتحليل", "active": 1, "last_activity": null}, {"id": "claude", "name": "Claude", "role": "مستشار الإبداع والكتابة", "brief": "كتابة وصياغة وتفكير عميق", "provider": "anthropic", "model": "claude-sonnet-5-6", "key_env": "ANTHROPIC_API_KEY", "status": "offline", "sort": 20, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "الإبداع والكتابة", "active": 1, "last_activity": null}, {"id": "gemini", "name": "Gemini", "role": "مستشار البحث والمعرفة", "brief": "بحث ومقارنة مصادر", "provider": "google", "model": "gemini-3-pro", "key_env": "GEMINI_API_KEY", "status": "offline", "sort": 30, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "البحث والمعرفة", "active": 1, "last_activity": {"at": "2026-12-24T23:30:38.428Z", "text": "نقطة اتفاق: الفكرة واضحة. اعتراضي: مفيش ميزانية. الناقص: اسم الجمهور. (رد 2)", "phase": "debate"}}, {"id": "mistral", "name": "Mistral", "role": "المستشار التقني ومساعد التنفيذ", "brief": "كود وتنفيذ ومساندة تقنية", "provider": "mistral", "model": "mistral-large-latest", "key_env": "MISTRAL_API_KEY", "status": "offline", "sort": 40, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "التنفيذ التقني", "active": 1, "last_activity": null}, {"id": "reviewer", "name": "Reviewer", "role": "مراجع مستقل ومصادر", "brief": "مراجعة مستقلة للمخرجات، وتحقّق من المصادر والادعاءات", "provider": "i2i", "model": "instinct-peer", "key_env": null, "status": "unlinked", "sort": 50, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "المراجعة المستقلة", "active": 1, "last_activity": {"at": "2026-12-24T23:30:38.432Z", "text": "طلب مراجعة اتجهّز لمقعد المراجعة. المقعد ده مش API: الطلب بيتبعت عبر قناة Instinct بعد ما المراجع يوافق بنفسه، ومقعد المراجعة يفضل غير مفعّل", "phase": "review_request"}}, {"id": "video", "name": "فيديو / Flow", "role": "مستشار الفيديو", "brief": "كليب من نص أو من صورة — بيتفتح في المتصفح على حساب السلطان، مش API في الكود", "provider": "browser", "model": "google-flow", "key_env": null, "status": "browser", "sort": 60, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "الفيديو", "active": 1, "last_activity": null}, {"id": "voice", "name": "صوت", "role": "مستشار الصوت", "brief": "موسيقى وتعليق صوتي — المقعد محجوز لحد ما تجربة الأداة تخلص", "provider": "browser", "model": null, "key_env": null, "status": "pending", "sort": 70, "created_at": "2026-12-24T23:30:35.458Z", "specialty": "الصوت", "active": 1, "last_activity": null}], "sessions": [{"id": "8d1ab577-21ab-4213-860a-649a6896c115", "title": "فيديو تعريفي للديوان", "brief": "عايز فيديو تعريفي قصير عن الديوان الكأس، ينشر على السوشيال، ومحتاجه خطة واضحة", "status": "awaiting_review", "created_at": "2026-12-24T23:30:38.400Z", "closed_at": null, "mode": "demo"}], "latest": {"session": {"id": "8d1ab577-21ab-4213-860a-649a6896c115", "title": "فيديو تعريفي للديوان", "brief": "عايز فيديو تعريفي قصير عن الديوان الكأس، ينشر على السوشيال، ومحتاجه خطة واضحة", "status": "awaiting_review", "created_at": "2026-12-24T23:30:38.400Z", "closed_at": null, "mode": "demo"}, "messages": [{"id": "aded1014-26e1-43c0-a503-93eeaa1f3a22", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "instinct", "author": "Instinct", "phase": "intake", "round": 0, "body": "عايز فيديو تعريفي قصير عن الديوان الكأس، ينشر على السوشيال، ومحتاجه خطة واضحة", "created_at": "2026-12-24T23:30:38.400Z"}, {"id": "a7267aec-28ed-44e0-9c7a-ff6da15e9b62", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "instinct", "author": "Instinct", "phase": "assignment", "round": 0, "body": "[محاكاة] توزيع على نموذج توضيحي · مستشار البحث والمعرفة: إيه المعلومات والحقائق اللي لازم نتأكد منها قبل التنفيذ؟ وإيه اللي ناقص؟ اختصر.", "created_at": "2026-12-24T23:30:38.410Z"}, {"id": "a4d3b5e5-914e-412f-a924-9399cea93bc1", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "gemini", "author": "نموذج توضيحي · مستشار البحث والمعرفة", "phase": "answer", "round": 1, "body": "رأيي: الفكرة قابلة للتنفيذ لو حددنا الجمهور والقناة. (رد 1)", "created_at": "2026-12-24T23:30:38.425Z"}, {"id": "d9cb5867-ed48-4aca-8b7f-72ffdb4b3b4c", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "gemini", "author": "نموذج توضيحي · مستشار البحث والمعرفة", "phase": "debate", "round": 2, "body": "نقطة اتفاق: الفكرة واضحة. اعتراضي: مفيش ميزانية. الناقص: اسم الجمهور. (رد 2)", "created_at": "2026-12-24T23:30:38.428Z"}, {"id": "38d26b08-a592-4321-a392-e2db242e53ab", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "instinct", "author": "Instinct", "phase": "synthesis", "round": 3, "body": "١) الاتفاق: نبدأ بفيديو قصير.\n٢) الخلاف: القناة الأولى.\n٣) التوصية: فيديو ٣٠ ثانية + منشور.\n٤) محتاج قرارك: الميزانية.", "created_at": "2026-12-24T23:30:38.431Z"}, {"id": "ea1938e3-4d7e-43d7-ba51-b4b65e5cd9e9", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "member_id": "reviewer", "author": "النظام", "phase": "review_request", "round": 0, "body": "طلب مراجعة اتجهّز لمقعد المراجعة. المقعد ده مش API: الطلب بيتبعت عبر قناة Instinct بعد ما المراجع يوافق بنفسه، ومقعد المراجعة يفضل غير مفعّل لحد موافقته.", "created_at": "2026-12-24T23:30:38.432Z"}], "tasks": [{"id": "6bf6da82-d564-4c3c-986d-b2e9350dead2", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "title": "إيه المعلومات والحقائق اللي لازم نتأكد منها قبل التنفيذ؟ وإيه اللي ناقص؟ اختصر.", "assignee_id": "gemini", "status": "answered", "result": "رأيي: الفكرة قابلة للتنفيذ لو حددنا الجمهور والقناة. (رد 1)", "created_at": "2026-12-24T23:30:38.410Z", "updated_at": "2026-12-24T23:30:38.425Z"}], "decisions": [{"id": "681ed7b7-5602-4039-8c7e-9cd37501624c", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115", "title": "فيديو تعريفي للديوان", "body": "١) الاتفاق: نبدأ بفيديو قصير.\n٢) الخلاف: القناة الأولى.\n٣) التوصية: فيديو ٣٠ ثانية + منشور.\n٤) محتاج قرارك: الميزانية.", "objection": null, "chief_response": null, "owner_approved": 0, "created_at": "2026-12-24T23:30:38.432Z"}]}, "video": {"google_omni_flash": true, "runway": false, "pika": false, "sora": false, "note": "Sora API اتقفل سبتمبر ٢٠٢٦. المسار الحالي Omni Flash على مفتاح Gemini، وRunway/Pika بفلوس."}, "events": [{"id": "3096242a-ad20-46e4-ac16-fc232ec945f1", "ts": "2026-12-24T23:30:38.432Z", "actor": "instinct", "kind": "synthesis", "subject": "فيديو تعريفي للديوان", "detail": "محاكاة · تجميع الآراء وكتابة التوصية", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}, {"id": "cc145bdf-3fdb-4366-9610-b7cbe9aa9055", "ts": "2026-12-24T23:30:38.432Z", "actor": "instinct", "kind": "review_requested", "subject": "مقعد المراجعة", "detail": "طلب مراجعة مستقلة اتبعت", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}, {"id": "1f186996-e34a-4dcd-8c5e-f1a1a8fabef6", "ts": "2026-12-24T23:30:38.432Z", "actor": "instinct", "kind": "owner_approval", "subject": "فيديو تعريفي للديوان", "detail": "التوصية جاهزة ومستنية قرارك", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}, {"id": "81ce7c07-7638-4c3d-82c8-966eb2cdf355", "ts": "2026-12-24T23:30:38.426Z", "actor": "gemini", "kind": "answered", "subject": "مستشار البحث والمعرفة", "detail": "محاكاة · رأيي: الفكرة قابلة للتنفيذ لو حددنا الجمهور والقناة. (رد 1)", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}, {"id": "2674ebb1-e31e-47db-a3f2-384fddeea9a0", "ts": "2026-12-24T23:30:38.410Z", "actor": "instinct", "kind": "session_started", "subject": "فيديو تعريفي للديوان", "detail": "محاكاة · توزيع على 1 مستشار", "session_id": "8d1ab577-21ab-4213-860a-649a6896c115"}], "knowledge": [], "archive": [], "mode": {"demo": true, "label": "وضع العرض — نسخة ثابتة", "detail": "دي نسخة عرض على GitHub Pages. مفيش سيرفر متوصل، فالجلسة اللي في غرفة النقاش محفوظة ومعلّمة «محاكاة»، والتشغيل الحقيقي محتاج السيرفر."}};
+
+</script>
+<script type="module">
+// ديوان الكأس — الواجهة: موجّه بسيط + سبع شاشات + حالات حقيقية.
+const LS_BASE = 'diwan_api_base';
+const LS_TOKEN = 'diwan_token';
+
+const $ = (id) => document.getElementById(id);
+const apiBase = () => (localStorage.getItem(LS_BASE) || '').replace(/\/$/, '');
+const apiToken = () => localStorage.getItem(LS_TOKEN) || '';
+
+const ICONS = {
+    home: '<path d="M4 11.5 L12 4.5 L20 11.5"/><path d="M6.5 10.5 V19.5 H17.5 V10.5"/>',
+    users: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c0-3.1 2.5-5 5.5-5s5.5 1.9 5.5 5"/><circle cx="17" cy="9.5" r="2.2"/><path d="M15 14.6c2.6.2 4.5 1.9 4.5 4.4"/>',
+    chat: '<path d="M4 6.5h16v9.5H10l-4.5 3.5V16H4z"/>',
+    tasks: '<path d="M5 5.5h14v14H5z"/><path d="M8.5 10l2 2 4-4"/><path d="M8.5 15.5h7"/>',
+    scales: '<path d="M12 4.5v14"/><path d="M6 7h12"/><path d="M6 7l-2.5 5h5z"/><path d="M18 7l-2.5 5h5z"/><path d="M8.5 19h7"/>',
+    book: '<path d="M5 5.5h6.5a2.5 2.5 0 012.5 2.5v11a2 2 0 00-2-2H5z"/><path d="M19 5.5h-6.5a2.5 2.5 0 00-2.5 2.5"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M4.9 7.6l1.7 1M17.4 15.4l1.7 1M4.9 16.4l1.7-1M17.4 8.6l1.7-1"/>',
+    archive: '<path d="M4 8.5h16v10.5H4z"/><path d="M3 5h18v3.5H3z"/><path d="M10 12.5h4"/>',
+};
+
+const NAV = [
+    { route: 'home', label: 'الرئيسية', icon: 'home' },
+    { route: 'council', label: 'مجلس المستشارين', icon: 'users' },
+    { route: 'chamber', label: 'غرفة النقاش', icon: 'chat' },
+    { route: 'tasks', label: 'التكليفات', icon: 'tasks' },
+    { route: 'decisions', label: 'سجل القرارات', icon: 'scales' },
+    { route: 'library', label: 'مكتبة المعرفة', icon: 'book' },
+    { route: 'archive', label: 'الأرشيف', icon: 'archive' },
+    { route: 'manage', label: 'إدارة الديوان', icon: 'gear' },
+];
+
+const DISPLAY_ORDER = ['reviewer', 'voice', 'video', 'mistral', 'gemini', 'instinct', 'chatgpt', 'claude'];
+
+const PROVIDER_LABEL = { openai: 'OpenAI', anthropic: 'Anthropic', google: 'Google', mistral: 'Mistral', internal: 'المنظومة', i2i: 'قناة Instinct', browser: 'متصفح' };
+
+const STATUS = {
+    online: { label: 'متصل', tone: 'ok', on: true },
+    working: { label: 'شغال على مهمة', tone: 'ok', on: true },
+    offline: { label: 'مش متصل', tone: 'off', on: false },
+    demo: { label: 'محاكاة', tone: 'wait', on: false },
+    coordinator: { label: 'المنسّق', tone: 'neutral', on: false },
+    unlinked: { label: 'غير مفعّل', tone: 'neutral', on: false },
+    browser: { label: 'بالمتصفح', tone: 'neutral', on: false },
+    pending: { label: 'قيد التجربة', tone: 'wait', on: false },
+    disabled: { label: 'موقوف', tone: 'off', on: false },
+};
+
+// شعارات المزوّدين الرسمية — SVG محلي جوه المشروع، مفيش hotlink.
+const MARKS = {
+    chatgpt: { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJPcGVuQUkiPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMuMiAzLjIpIHNjYWxlKDEuMDY2NykiIGZpbGw9IiNGMkVGRTYiPgogICAgPHBhdGggZD0iTTIyLjI4MTkgOS44MjExYTUuOTg0NyA1Ljk4NDcgMCAwIDAtLjUxNTctNC45MTA4IDYuMDQ2MiA2LjA0NjIgMCAwIDAtNi41MDk4LTIuOUE2LjA2NTEgNi4wNjUxIDAgMCAwIDQuOTgwNyA0LjE4MThhNS45ODQ3IDUuOTg0NyAwIDAgMC0zLjk5NzcgMi45IDYuMDQ2MiA2LjA0NjIgMCAwIDAgLjc0MjcgNy4wOTY2IDUuOTggNS45OCAwIDAgMCAuNTExIDQuOTEwNyA2LjA1MSA2LjA1MSAwIDAgMCA2LjUxNDYgMi45MDAxQTUuOTg0NyA1Ljk4NDcgMCAwIDAgMTMuMjU5OSAyNGE2LjA1NTcgNi4wNTU3IDAgMCAwIDUuNzcxOC00LjIwNTggNS45ODk0IDUuOTg5NCAwIDAgMCAzLjk5NzctMi45MDAxIDYuMDU1NyA2LjA1NTcgMCAwIDAtLjc0NzUtNy4wNzI5em0tOS4wMjIgMTIuNjA4MWE0LjQ3NTUgNC40NzU1IDAgMCAxLTIuODc2NC0xLjA0MDhsLjE0MTktLjA4MDQgNC43NzgzLTIuNzU4MmEuNzk0OC43OTQ4IDAgMCAwIC4zOTI3LS42ODEzdi02LjczNjlsMi4wMiAxLjE2ODZhLjA3MS4wNzEgMCAwIDEgLjAzOC4wNTJ2NS41ODI2YTQuNTA0IDQuNTA0IDAgMCAxLTQuNDk0NSA0LjQ5NDR6bS05LjY2MDctNC4xMjU0YTQuNDcwOCA0LjQ3MDggMCAwIDEtLjUzNDYtMy4wMTM3bC4xNDIuMDg1MiA0Ljc4MyAyLjc1ODJhLjc3MTIuNzcxMiAwIDAgMCAuNzgwNiAwbDUuODQyOC0zLjM2ODV2Mi4zMzI0YS4wODA0LjA4MDQgMCAwIDEtLjAzMzIuMDYxNUw5Ljc0IDE5Ljk1MDJhNC40OTkyIDQuNDk5MiAwIDAgMS02LjE0MDgtMS42NDY0ek0yLjM0MDggNy44OTU2YTQuNDg1IDQuNDg1IDAgMCAxIDIuMzY1NS0xLjk3MjhWMTEuNmEuNzY2NC43NjY0IDAgMCAwIC4zODc5LjY3NjVsNS44MTQ0IDMuMzU0My0yLjAyMDEgMS4xNjg1YS4wNzU3LjA3NTcgMCAwIDEtLjA3MSAwbC00LjgzMDMtMi43ODY1QTQuNTA0IDQuNTA0IDAgMCAxIDIuMzQwOCA3Ljg3MnptMTYuNTk2MyAzLjg1NThMMTMuMTAzOCA4LjM2NCAxNS4xMTkyIDcuMmEuMDc1Ny4wNzU3IDAgMCAxIC4wNzEgMGw0LjgzMDMgMi43OTEzYTQuNDk0NCA0LjQ5NDQgMCAwIDEtLjY3NjUgOC4xMDQydi01LjY3NzJhLjc5Ljc5IDAgMCAwLS40MDctLjY2N3ptMi4wMTA3LTMuMDIzMWwtLjE0Mi0uMDg1Mi00Ljc3MzUtMi43ODE4YS43NzU5Ljc3NTkgMCAwIDAtLjc4NTQgMEw5LjQwOSA5LjIyOTdWNi44OTc0YS4wNjYyLjA2NjIgMCAwIDEgLjAyODQtLjA2MTVsNC44MzAzLTIuNzg2NmE0LjQ5OTIgNC40OTkyIDAgMCAxIDYuNjgwMiA0LjY2ek04LjMwNjUgMTIuODYzbC0yLjAyLTEuMTYzOGEuMDgwNC4wODA0IDAgMCAxLS4wMzgtLjA1NjdWNi4wNzQyYTQuNDk5MiA0LjQ5OTIgMCAwIDEgNy4zNzU3LTMuNDUzN2wtLjE0Mi4wODA1TDguNzA0IDUuNDU5YS43OTQ4Ljc5NDggMCAwIDAtLjM5MjcuNjgxM3ptMS4wOTc2LTIuMzY1NGwyLjYwMi0xLjQ5OTggMi42MDY5IDEuNDk5OHYyLjk5OTRsLTIuNTk3NCAxLjQ5OTctMi42MDY3LTEuNDk5N1oiLz4KICA8L2c+Cjwvc3ZnPgo=', label: 'OpenAI' },
+    claude: { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJDbGF1ZGUiPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMuMiAzLjIpIHNjYWxlKDEuMDY2NykiIGZpbGw9IiNEOTc3NTciPgogICAgPHBhdGggZD0ibTQuNzE0NCAxNS45NTU1IDQuNzE3NC0yLjY0NzEuMDc5LS4yMzA3LS4wNzktLjEyNzVoLS4yMzA3bC0uNzg5My0uMDQ4Ni0yLjY5NTYtLjA3MjktMi4zMzc1LS4wOTcxLTIuMjY0Ni0uMTIxNC0uNTcwNy0uMTIxNS0uNTM0My0uNzA0Mi4wNTQ2LS4zNTIyLjQ3OTctLjMyMTguNjg2LjA2MDggMS41MTc5LjEwMzIgMi4yNzY3LjE1NzggMS42NTE0LjA5NzIgMi40NDY4LjI1NWguMzg4NmwuMDU0Ni0uMTU3OS0uMTMzNi0uMDk3MS0uMTAzMi0uMDk3Mkw2Ljk3MyA5LjgzNTZsLTIuNTUtMS42ODc5LTEuMzM1Ni0uOTcxNC0uNzIyNS0uNDkxOC0uMzY0My0uNDYxNC0uMTU3OC0xLjAwNzguNjU1Ny0uNzIyNS44ODAzLjA2MDcuMjI0Ni4wNjA3Ljg5MjUuNjg2IDEuOTA2NCAxLjQ3NTQgMi40ODkzIDEuODMzNi4zNjQzLjMwMzUuMTQ1Ny0uMTAzMi4wMTgyLS4wNzI4LS4xNjQtLjI3MzMtMS4zNTM5LTIuNDQ2Ny0xLjQ0NS0yLjQ4OTMtLjY0MzUtMS4wMzItLjE3LS42MTk0Yy0uMDYwNy0uMjU1LS4xMDMyLS40Njc0LS4xMDMyLS43Mjg1TDYuMjg3LjEzMzUgNi42OTk3IDBsLjk5NTcuMTMzNi40MTkuMzY0Mi42MTkyIDEuNDE0NyAxLjAwMTggMi4yMjgyIDEuNTU0MyAzLjAyOTYuNDU1My44OTg1LjI0MjkuODMxOC4wOTEuMjU1aC4xNTc5di0uMTQ1N2wuMTI3NS0xLjcwNi4yMzY4LTIuMDk0Ny4yMzA3LTIuNjk1Ny4wNzg5LS43NTg5LjM3NjQtLjkxMDcuNzQ2OC0uNDkxOC41ODI4LjI3OTMuNDc5Ny42ODYtLjA2NjguNDQzMy0uMjg1MyAxLjg1MTctLjU1ODYgMi45MDIxLS4zNjQzIDEuOTQyOWguMjEyNWwuMjQyOS0uMjQyOS45ODM1LTEuMzA1MyAxLjY1MTQtMi4wNjQzLjcyODYtLjgxOTYuODUtLjkwNDYuNTQ2NC0uNDMxMWgxLjAzMjFsLjc1OSAxLjEyOTMtLjM0IDEuMTY1Ny0xLjA2MjUgMS4zNDc4LS44ODA0IDEuMTQxNC0xLjI2MjggMS43LS43ODkzIDEuMzYuMDcyOS4xMDkzLjE4ODItLjAxODMgMi44NTM1LS42MDcgMS41NDIxLS4yNzk0IDEuODM5Ni0uMzE1Ny44MzE4LjM4ODYuMDkxLjM5NDYtLjMyNzguODA3NS0xLjk2Ny40ODU3LTIuMzA3Mi40NjE0LTMuNDM2NC44MTM2LS4wNDI1LjAzMDQuMDQ4Ni4wNjA3IDEuNTQ4Mi4xNDU3LjY2MTguMDM2NGgxLjYyMWwzLjAxNzUuMjI0Ny43ODkyLjUyMi40NzM2LjYzNzYtLjA3OS40ODU3LTEuMjE0Mi42MTkzLTEuNjM5My0uMzg4Ni0zLjgyNS0uOTEwNy0xLjMxMTMtLjMyNzloLS4xODIydi4xMDkzbDEuMDkyOSAxLjA2ODYgMi4wMDM1IDEuODA5MiAyLjUwNzUgMi4zMzE0LjEyNzUuNTc2OC0uMzIxOC40NTU0LS4zNC0uMDQ4Ni0yLjIwMzktMS42NTc1LS44NS0uNzQ2OC0xLjkyNDYtMS42MjFoLS4xMjc1di4xN2wuNDQzMi42NDk2IDIuMzQzNiAzLjUyMTQuMTIxNCAxLjA4MDctLjE3LjM1MjEtLjYwNzEuMjEyNS0uNjY3OS0uMTIxNC0xLjM3MjEtMS45MjQ2TDE0LjM4IDE3Ljk1OWwtMS4xNDE0LTEuOTQyOC0uMTM5Ny4wNzktLjY3NCA3LjI1NTItLjMxNTYuMzcwMy0uNzI4Ni4yNzkzLS42MDcxLS40NjE0LS4zMjE4LS43NDY4LjMyMTgtMS40NzUzLjM4ODYtMS45MjQ2LjMxNTctMS41My4yODUzLTEuOTAwNC4xNy0uNjMxNC0uMDEyMS0uMDQyNS0uMTM5Ny4wMTgyLTEuNDMyOCAxLjk2NzItMi4xNzk2IDIuOTQ0Ni0xLjcyNDMgMS44NDU2LS40MTI4LjE2NC0uNzE2NC0uMzcwNC4wNjY3LS42NjE4LjQwMDgtLjU4ODkgMi4zODYtMy4wMzU3IDEuNDM4OS0xLjg4Mi45MjktMS4wODY4LS4wMDYyLS4xNTc5aC0uMDU0NmwtNi4zMzg1IDQuMTE2NC0xLjEyOTMuMTQ1Ny0uNDg1Ny0uNDU1NC4wNjA4LS43NDY3LjIzMDctLjI0MjkgMS45MDY0LTEuMzExNFoiLz4KICA8L2c+Cjwvc3ZnPgo=', label: 'Claude' },
+    gemini: { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJHb29nbGUgR2VtaW5pIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2VtIiB4MT0iMCIgeTE9IjI0IiB4Mj0iMjQiIHkyPSIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzQyODVGNCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNTIiIHN0b3AtY29sb3I9IiM5QjcyQ0IiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRDk2NTcwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzLjIgMy4yKSBzY2FsZSgxLjA2NjcpIj4KICAgIDxwYXRoIGZpbGw9InVybCgjZ2VtKSIgZD0iTTExLjA0IDE5LjMyUTEyIDIxLjUxIDEyIDI0cTAtMi40OS45My00LjY4Ljk2LTIuMTkgMi41OC0zLjgxdDMuODEtMi41NVEyMS41MSAxMiAyNCAxMnEtMi40OSAwLTQuNjgtLjkzYTEyLjMgMTIuMyAwIDAgMS0zLjgxLTIuNTggMTIuMyAxMi4zIDAgMCAxLTIuNTgtMy44MVExMiAyLjQ5IDEyIDBxMCAyLjQ5LS45NiA0LjY4LS45MyAyLjE5LTIuNTUgMy44MWExMi4zIDEyLjMgMCAwIDEtMy44MSAyLjU4UTIuNDkgMTIgMCAxMnEyLjQ5IDAgNC42OC45NiAyLjE5LjkzIDMuODEgMi41NXQyLjU1IDMuODEiLz4KICA8L2c+Cjwvc3ZnPgo=', label: 'Google Gemini' },
+    mistral: { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNaXN0cmFsIj4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0IDQpIHNjYWxlKDEpIj4KICAgIDxwYXRoIGZpbGw9IiNGRkQ4MDAiIGQ9Ik0zLjQyOCAzLjRoMy40Mjl2My40MjhIMy40MjhWMy40em0xMy43MTQgMGgzLjQzdjMuNDI4aC0zLjQzVjMuNHoiLz4KICAgIDxwYXRoIGZpbGw9IiNGRkFGMDAiIGQ9Ik0zLjQyOCA2LjgyOGg2Ljg1N3YzLjQyOUgzLjQyOVY2LjgyOHptMTAuMjg2IDBoNi44NTd2My40MjloLTYuODU3VjYuODI4eiIvPgogICAgPHBhdGggZmlsbD0iI0ZGODIwNSIgZD0iTTMuNDI4IDEwLjI1OGgxNy4xNDR2My40MjhIMy40Mjh2LTMuNDI4eiIvPgogICAgPHBhdGggZmlsbD0iI0ZBNTAwRiIgZD0iTTMuNDI4IDEzLjY4NmgzLjQyOXYzLjQyOEgzLjQyOHYtMy40Mjh6bTYuODU4IDBoMy40Mjl2My40MjhoLTMuNDI5di0zLjQyOHptNi44NTYgMGgzLjQzdjMuNDI4aC0zLjQzdi0zLjQyOHoiLz4KICAgIDxwYXRoIGZpbGw9IiNFMTA1MDAiIGQ9Ik0wIDE3LjExNGgxMC4yODZ2My40MjlIMHYtMy40Mjl6bTEzLjcxNCAwSDI0djMuNDI5SDEzLjcxNHYtMy40Mjl6Ii8+CiAgPC9nPgo8L3N2Zz4K', label: 'Mistral' },
+    instinct: { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNTYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iSW5zdGluY3QiPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Q4Qjk3OCIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNDAgNDAgTDQzLjUgMTUgTDUzIDI2IEw2MCA3IEw2NyAyNiBMNzYuNSAxNSBMODAgNDAgWiIvPgogICAgPHBhdGggZD0iTTM3IDQ1LjUgSDgzIiBzdHJva2Utd2lkdGg9IjEuOSIvPgogIDwvZz4KICA8ZyBmaWxsPSIjRDhCOTc4Ij4KICAgIDxjaXJjbGUgY3g9IjQzLjUiIGN5PSIxNSIgcj0iMi4yIi8+PGNpcmNsZSBjeD0iNjAiIGN5PSI3IiByPSIyLjciLz48Y2lyY2xlIGN4PSI3Ni41IiBjeT0iMTUiIHI9IjIuMiIvPgogIDwvZz4KPC9zdmc+Cg==', label: 'Instinct', wide: true },
+    reviewer: { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJSZXZpZXdlciI+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDhCOTc4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTQuNCIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuODUiLz4KICAgIDxjaXJjbGUgY3g9IjE2IiBjeT0iMTYiIHI9IjExLjkiIHN0cm9rZS13aWR0aD0iMC44IiBvcGFjaXR5PSIwLjQiLz4KICA8L2c+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTYgMTYpIHNjYWxlKDEuMTgpIHRyYW5zbGF0ZSgtMTYgLTE2KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRTNDOThDIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTTE2IDguMnYxMy40IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogICAgPHBhdGggZD0iTTkuNiAxMS42aDEyLjgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8cGF0aCBkPSJNOS42IDExLjYgNi45IDE3LjJoNS40eiIgc3Ryb2tlLXdpZHRoPSIxLjM1Ii8+CiAgICA8cGF0aCBkPSJNMjIuNCAxMS42IDE5LjcgMTcuMmg1LjR6IiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KICAgIDxwYXRoIGQ9Ik0xMi40IDIxLjloNy4yIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KICA8L2c+CiAgPGNpcmNsZSBjeD0iMTYiIGN5PSI4LjIiIHI9IjEuNiIgZmlsbD0iI0UzQzk4QyIvPgo8L3N2Zz4K', label: 'المراجع' },
+    video: { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJWaWRlbyI+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRDhCOTc4IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxyZWN0IHg9IjQuNSIgeT0iOSIgd2lkdGg9IjIzIiBoZWlnaHQ9IjE1LjUiIHJ4PSIzIi8+CiAgICA8cGF0aCBkPSJNNC41IDEzLjVoMjMiIHN0cm9rZS13aWR0aD0iMS4yIiBvcGFjaXR5PSIwLjciLz4KICAgIDxwYXRoIGQ9Ik04IDYuMiAxMiA5TTE2IDYuMiAyMCA5TTI0IDYuMiAyOCA5IiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iMC43Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNC4yIDE1LjYgMjEgMTkuNGwtNi44IDMuOHoiIGZpbGw9IiNFM0M5OEMiLz4KPC9zdmc+Cg==', label: 'فيديو' },
+    voice: { src: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJWb2ljZSI+CiAgPGcgc3Ryb2tlPSIjRDhCOTc4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiPgogICAgPHBhdGggZD0iTTYgMTMuNXY1IiBzdHJva2Utd2lkdGg9IjEuOSIvPgogICAgPHBhdGggZD0iTTEwLjQgMTAuNXYxMSIgc3Ryb2tlLXdpZHRoPSIxLjkiLz4KICAgIDxwYXRoIGQ9Ik0xNC44IDcuNXYxNyIgc3Ryb2tlLXdpZHRoPSIxLjkiLz4KICAgIDxwYXRoIGQ9Ik0xOS4yIDExLjV2OSIgc3Ryb2tlLXdpZHRoPSIxLjkiLz4KICAgIDxwYXRoIGQ9Ik0yMy42IDl2MTQiIHN0cm9rZS13aWR0aD0iMS45Ii8+CiAgICA8cGF0aCBkPSJNMjggMTN2NiIgc3Ryb2tlLXdpZHRoPSIxLjkiLz4KICA8L2c+Cjwvc3ZnPgo=', label: 'صوت' },
+};
+
+function statusReason(member) {
+    switch (member.status) {
+        case 'offline':
+            return member.key_env ? `${member.key_env} مش متحمّل على السيرفر` : 'مفيش مفتاح متسجل';
+        case 'demo': return 'متوجه لعنوان بديل — مش المزوّد الرسمي';
+        case 'coordinator': return 'مش مزوّد خارجي — بيدير الجلسة';
+        case 'unlinked': return 'مقعد المراجع مستني موافقته الشخصية';
+        case 'browser': return 'بيتفتح في المتصفح على حساب السلطان — مش API جوه الكود';
+        case 'pending': return 'المقعد محجوز — التفاصيل بتوصل بعد التجربة';
+        case 'disabled': return 'موقوف من الإعدادات';
+        default: return '';
+    }
+}
+
+const PHASE_LABEL = {
+    intake: 'التكليف', assignment: 'توزيع', answer: 'رأي', debate: 'نقاش', synthesis: 'توصية',
+    review_request: 'طلب مراجعة', review: 'اعتراض', blocked: 'متوقف', error: 'خطأ', owner: 'صاحب الديوان',
+};
+
+let state = null;
+let loading = true;
+let loadError = '';
+let sessionId = null;
+let thinking = false;
+
+function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function timeAgo(iso, short = false) {
+    if (!iso) return 'لا نشاط بعد';
+    const diff = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (diff < 60) return short ? 'دلوقتي' : 'الآن';
+    if (diff < 3600) { const n = Math.max(1, Math.round(diff / 60)); return short ? `${n} د` : `منذ ${n} دقيقة`; }
+    if (diff < 86400) { const n = Math.round(diff / 3600); return short ? `${n} س` : `منذ ${n} ساعة`; }
+    const n = Math.round(diff / 86400);
+    return short ? `${n} ي` : `منذ ${n} يوم`;
+}
+
+function providerMark(provider) {
+    const paths = {
+        internal: '<path d="M4 17 L5.5 8 L9.5 12 L12 6.5 L14.5 12 L18.5 8 L20 17 Z"/><path d="M4 19.5 H20"/>',
+        openai: '<circle cx="12" cy="12" r="7.2"/><path d="M12 4.8 C7.6 8.4 7.6 15.6 12 19.2 C16.4 15.6 16.4 8.4 12 4.8 Z"/><path d="M4.8 12 H19.2"/>',
+        anthropic: '<path d="M12 4 V20 M4 12 H20 M6.3 6.3 L17.7 17.7 M17.7 6.3 L6.3 17.7"/>',
+        google: '<path d="M12 3.5 C13.2 8.6 15.4 10.8 20.5 12 C15.4 13.2 13.2 15.4 12 20.5 C10.8 15.4 8.6 13.2 3.5 12 C8.6 10.8 10.8 8.6 12 3.5 Z"/>',
+        mistral: '<path d="M5 7 H19 M7 11 H17 M5 15 H19 M9 19 H15"/>',
+        i2i: '<circle cx="10.5" cy="10.5" r="5.6"/><path d="M14.6 14.6 L19.5 19.5"/>',
+        browser: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M3.5 9.5h17"/><path d="M10 12.5l4 2-4 2z"/>',
+    };
+    return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${paths[provider] || paths.i2i}</svg>`;
+}
+
+const STATIC_DEMO = typeof window !== 'undefined' && Boolean(window.DI_WAN_DEMO_STATE);
+
+async function api(path, options = {}) {
+    const headers = { ...(options.headers || {}) };
+    if (options.body) headers['content-type'] = 'application/json';
+    if (apiToken()) headers.authorization = `Bearer ${apiToken()}`;
+    const base = apiBase();
+    // من غير عنوان باك إند، المسار يبقى نسبي عشان تشتغل النسخة الثابتة على GitHub Pages.
+    const url = base ? base + path : path.replace(/^\//, '');
+    return fetch(url, { ...options, headers });
+}
+
+async function refresh() {
+    try {
+        const res = await api('/api/state');
+        if (res.status === 401) throw new Error('توكن الباك إند غلط أو ناقص');
+        if (!res.ok) throw new Error(`الباك إند رجع ${res.status}`);
+        state = await res.json();
+        loadError = '';
+        sessionId = sessionId || state.latest?.session?.id || null;
+    } catch (error) {
+        if (STATIC_DEMO) {
+            state = window.DI_WAN_DEMO_STATE;
+            loadError = '';
+        } else {
+            loadError = String(error.message || error);
+        }
+    } finally {
+        loading = false;
+        render();
+    }
+}
+
+/* ---------- عناصر مشتركة ---------- */
+
+function statusPill(status) {
+    const s = STATUS[status] || STATUS.offline;
+    return `<span class="status tone-${s.tone}"><i class="dot"></i>${s.label}</span>`;
+}
+
+function memberCard(member, { compact = false, index = 0 } = {}) {
+    const last = member.last_activity;
+    const chief = member.id === 'instinct';
+    const st = STATUS[member.status] || STATUS.offline;
+    const mark = MARKS[member.id];
+    return `<article class="member-card ${st.on ? 'is-on' : ''} ${chief ? 'is-chief' : ''}" style="--i:${index}" tabindex="0">
+        <span class="presence ${st.on ? 'on' : 'off'}" aria-label="${st.label}"></span>
+        ${chief ? `<span class="card-crown" aria-hidden="true"><svg viewBox="0 0 40 16"><path d="M6 13 L8 3 L14 8 L20 1 L26 8 L32 3 L34 13 Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg></span>` : ''}
+        <div class="portrait">${mark ? `<img class="mark${mark.wide ? ' mark-wide' : ''}" src="${mark.src}" alt="${mark.label}" loading="lazy" />` : providerMark(member.provider)}</div>
+        <h3 class="member-name">${esc(member.name)}</h3>
+        <p class="member-role">${esc(member.role)}</p>
+        <div class="member-reveal">
+            <span class="status tone-${st.tone}"><i class="dot"></i>${st.label}</span>
+            <span class="member-last">${last ? timeAgo(last.at) : 'لا نشاط بعد'}</span>
+            ${last ? `<span class="member-snippet">${esc(last.text)}</span>` : `<span class="member-snippet">${esc(statusReason(member))}</span>`}
+        </div>
+    </article>`;
+}
+
+function orderedMembers() {
+    const all = state?.members || [];
+    const byId = new Map(all.map((m) => [m.id, m]));
+    const ordered = DISPLAY_ORDER.map((id) => byId.get(id)).filter(Boolean);
+    const rest = all.filter((m) => !DISPLAY_ORDER.includes(m.id));
+    return [...ordered, ...rest];
+}
+
+function quickCommands() {
+    return `<a class="q-row" href="#/tasks"><span>إنشاء مهمة جديدة</span><span class="q-ico">+</span></a>
+        <a class="q-row" href="#/chamber"><span>بدء جلسة نقاش</span><span class="q-ico">✎</span></a>
+        <a class="q-row" href="#/decisions"><span>عرض التقارير</span><span class="q-ico">▤</span></a>`;
+}
+
+function composer() {
+    return `<div class="composer">
+        <button id="send" class="send-btn" aria-label="إرسال">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M5 12l5-5M5 12l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="attach" type="button" title="المرفقات هتتاح في مرحلة لاحقة" aria-label="مرفقات" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 8.5l-6.2 6.2a2.6 2.6 0 003.7 3.7l6.5-6.5a4.4 4.4 0 00-6.2-6.2L6.6 12.4a6.2 6.2 0 008.8 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+        <input id="brief" class="field" placeholder="اكتب رسالتك هنا…" aria-label="رسالتك للديوان" />
+        <span class="quill" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M18 3c-4 1-7 3-9 6-1.4 2-2 4-2.2 6.4L5 20l4.6-1.8C12 17.8 14 17 16 15c3-3 3-7 2-12Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M9 15c2-3 4-5 7-7" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        </span>
+    </div>`;
+}
+
+function activityPanel() {
+    const events = (state?.events || []).slice(0, 5);
+    const members = state?.members || [];
+    const items = events.length
+        ? events.map((e) => `<li>
+            <span class="act-mark">${providerMark(members.find((m) => m.name === e.subject)?.provider || 'internal')}</span>
+            <span class="act-body"><strong>${esc(e.subject || e.kind)}</strong><span>${esc(e.detail || e.kind)}</span></span>
+            <span class="act-time">${timeAgo(e.ts, true)}</span>
+        </li>`).join('')
+        : members.filter((m) => m.last_activity).slice(0, 4).map((m) => `<li>
+            <span class="act-mark">${providerMark(m.provider)}</span>
+            <span class="act-body"><strong>${esc(m.name)}</strong><span>${esc(m.last_activity.text)}</span></span>
+            <span class="act-time">${timeAgo(m.last_activity.at, true)}</span>
+        </li>`).join('');
+    return `<section class="panel activity">
+        <p class="panel-title">نشاط الديوان</p>
+        <ul class="act-list">${items || '<li class="empty">لا نشاط مسجّل بعد.</li>'}</ul>
+    </section>`;
+}
+
+function decisionCard(extra = '') {
+    const pending = (state?.latest?.decisions || []).find((d) => !d.owner_approved);
+    return `<section class="parchment final ${extra} ${pending ? 'is-pending' : ''}">
+        <div class="final-head"><span class="parchment-title">القرار النهائي</span><span class="final-ico" aria-hidden="true">⚖</span></div>
+        <p class="final-text">القرار النهائي بيدك دائمًا</p>
+        <p class="final-sub">${pending ? 'فيه قرار مستني موافقتك. مفيش تنفيذ قبل موافقتك الصريحة.' : 'مفيش قرار مستني موافقتك دلوقتي.'}</p>
+        <a class="final-link" href="#/decisions">${pending ? 'راجع القرار' : 'سجل القرارات'}</a>
+    </section>`;
+}
+
+/* ---------- الشاشات ---------- */
+
+function viewHome() {
+    const members = orderedMembers();
+    const on = members.filter((m) => (STATUS[m.status] || {}).on).length;
+    return `
+    <div class="topline">
+        <span class="presence-pill ${on ? '' : 'is-off'}"><i class="dot ${on ? 'on' : 'off'}"></i>${on ? `${on} من ${members.length} أعضاء متصلين بمفتاح` : 'مفيش عضو متصل بمفتاح — ضيف مفتاح من إدارة الديوان'}</span>
+    </div>
+
+    <section class="hero">
+        <span class="hero-crown" aria-hidden="true">
+            <svg viewBox="0 0 120 44"><path d="M40 34 L44 12 L54 22 L60 6 L66 22 L76 12 L80 34 Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M38 40 H82" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        </span>
+        <h1 class="wordmark" data-text="ديوان الكأس">ديوان الكأس</h1>
+        <p class="hero-sub">مجلس العقول وصناعة القرار</p>
+    </section>
+
+    <div class="divider"><h2>أعضاء الديوان</h2></div>
+
+    <div class="members${members.length > 6 ? ' is-eight' : ''}">${members.map((m, i) => memberCard(m, { index: i })).join('')}</div>
+
+    <div class="bottom-band">
+        <div class="compose-wrap">
+            ${composer()}
+        </div>
+        <section class="parchment quick-card">
+            <p class="parchment-title"><span class="bolt" aria-hidden="true">⚡</span> أوامر سريعة</p>
+            ${quickCommands()}
+        </section>
+    </div>
+
+    ${decisionCard('mobile-only')}
+
+    <div class="ornament" aria-hidden="true"><span></span><i></i><span></span></div>`;
+}
+
+function viewCouncil() {
+    const members = orderedMembers();
+    return `<section class="block">
+        <div class="block-head"><h2>مجلس المستشارين</h2><span class="muted">${members.length} عضو</span></div>
+        <p class="muted small">كل بطاقة بتعرض الدور والتخصص وحالة الاتصال وآخر نشاط. الحالة محسوبة من الواقع، مش مكتوبة.</p>
+        <div class="members${members.length > 6 ? ' is-eight' : ''}">${members.map((m, i) => memberCard(m, { index: i })).join('')}</div>
+    </section>`;
+}
+
+function viewChamber() {
+    const bundle = state?.latest;
+    const messages = bundle?.messages || [];
+    const status = bundle?.session?.status;
+    const isDemo = bundle?.session?.mode === 'demo';
+    const typing = thinking ? `<li class="msg typing"><span class="msg-head"><strong>Instinct</strong><em>يفكر</em></span><span class="dots"><i></i><i></i><i></i></span></li>` : '';
+    const log = messages.length ? messages.map((m) => `<li class="msg phase-${m.phase}">
+        <span class="msg-head"><strong>${esc(m.author)}</strong>${isDemo ? '<span class="sim-chip">محاكاة</span>' : ''}<em>${PHASE_LABEL[m.phase] || m.phase}</em><span class="msg-time">${timeAgo(m.created_at)}</span></span>
+        <span class="msg-body">${esc(m.body)}</span>
+    </li>`).join('') : '<li class="empty">مفيش جلسة بعد. اكتب تكليفك تحت وهيتفتح نقاش.</li>';
+
+    return `<section class="chamber">
+        <div class="block-head"><h2>غرفة النقاش</h2>
+            <span class="head-tags">${isDemo ? '<span class="sim-tag">جلسة تجريبية — محاكاة</span>' : ''}<span class="tag">${status || 'لا جلسة'}</span></span>
+        </div>
+        <ol class="log">${log}${typing}</ol>
+        <div class="review-row" ${status && ['awaiting_review', 'reviewed'].includes(status) ? '' : 'hidden'}>
+            <input id="objection" class="field" placeholder="اعتراض المراجع…" />
+            <button id="send-review" class="btn ghost">سجّل الاعتراض</button>
+            <button id="approve" class="btn">اعتماد القرار</button>
+        </div>
+        <div class="compose-dock">${composer()}</div>
+    </section>`;
+}
+
+function viewTasks() {
+    const tasks = state?.latest?.tasks || [];
+    const items = tasks.length ? tasks.map((t) => `<li class="task-row">
+        <span class="task-dot ${t.status}"></span>
+        <span class="task-body">
+            <strong>${esc(t.title)}</strong>
+            <span class="muted small">${esc(t.assignee_id)} · ${esc(t.status)} · ${timeAgo(t.created_at)}</span>
+            ${t.result ? `<span class="task-result">${esc(t.result.slice(0, 220))}</span>` : ''}
+        </span>
+    </li>`).join('') : '<li class="empty">مفيش مهام. أول تكليف هيفتح Timeline هنا.</li>';
+    return `<section class="block">
+        <div class="block-head"><h2>التكليفات</h2><span class="muted">${tasks.length} مهمة</span></div>
+        <ol class="timeline">${items}</ol>
+    </section>`;
+}
+
+function viewDecisions() {
+    const decisions = state?.latest?.decisions || [];
+    const items = decisions.length ? decisions.map((d) => `<article class="decision">
+        <div class="decision-head">
+            <h3>${esc(d.title)}</h3>
+            <span class="status ${d.owner_approved ? 'tone-ok' : 'tone-wait'}"><i class="dot"></i>${d.owner_approved ? 'معتمد' : 'مستني موافقتك'}</span>
+        </div>
+        <p class="decision-body">${esc(d.body)}</p>
+        ${d.objection ? `<div class="objection"><strong>اعتراض المراجع:</strong> ${esc(d.objection)}</div>` : '<p class="muted small">مفيش اعتراض مسجّل على القرار ده.</p>'}
+        ${d.chief_response ? `<div class="objection ok"><strong>رد Instinct:</strong> ${esc(d.chief_response)}</div>` : ''}
+    </article>`).join('') : '<p class="empty">مفيش قرارات بعد.</p>';
+    return `<section class="block">
+        <div class="block-head"><h2>سجل القرارات</h2><span class="muted">${decisions.length} قرار</span></div>
+        ${items}
+    </section>`;
+}
+
+function viewLibrary() {
+    const items = state?.knowledge || [];
+    const list = items.length ? items.map((k) => `<li class="kn-row">
+        <strong>${esc(k.title)}</strong>
+        <span class="muted small">${esc(k.note || '')} · ${timeAgo(k.created_at)}</span>
+    </li>`).join('') : '<li class="empty">المكتبة فاضية. ضيف أول مرجع.</li>';
+    return `<section class="block">
+        <div class="block-head"><h2>مكتبة المعرفة</h2><span class="muted">${items.length} عنصر</span></div>
+        <form id="kn-form" class="form-row">
+            <input class="field" name="title" placeholder="عنوان المرجع" required />
+            <input class="field" name="note" placeholder="ملاحظة قصيرة" />
+            <button class="btn" type="submit">إضافة</button>
+        </form>
+        <ul class="kn-list">${list}</ul>
+    </section>`;
+}
+
+function viewArchive() {
+    const files = state?.archive || [];
+    const total = files.reduce((sum, f) => sum + (Number(f.size_bytes) || 0), 0);
+    const size = total ? ` · ${(total / 1024).toFixed(0)} ك.ب` : '';
+    const rows = files.map((f) => `<li class="arc-row">
+        <span class="arc-name">${esc(f.name)}<em>${esc(f.kind || 'ملف')}${f.note ? ` · ${esc(f.note)}` : ''}</em></span>
+        <span class="arc-meta">${f.size_bytes ? `${Math.max(1, Math.round(f.size_bytes / 1024))} ك.ب` : '—'} · ${timeAgo(f.created_at)}</span>
+        ${f.path ? `<a class="btn tiny" href="${esc(f.path)}" target="_blank" rel="noopener">فتح</a>` : '<span class="muted small">مفيش رابط</span>'}
+    </li>`).join('');
+
+    const body = files.length
+        ? `<ul class="arc-list">${rows}</ul>`
+        : `<div class="empty-state">
+            <strong>الأرشيف فاضي.</strong>
+            <p>ملفات المشروع لسه ما وصلتش. أول ما ملف الدرايف يوصل ويتقسّم، كل ملف هيظهر هنا باسمه وحجمه وتاريخه.</p>
+            <span class="muted small">مفيش أي محتوى متخيّل هنا — القايمة دي بتتعمر من ملفات حقيقية بس.</span>
+        </div>`;
+
+    return `<section class="block">
+        <div class="block-head"><h2>الأرشيف</h2><span class="muted">${files.length} ملف${size}</span></div>
+        ${body}
+        <div class="arc-note">
+            <strong>الأرشفة النهائية بموافقتك.</strong>
+            <span>لما المشروع يخلص بالكامل، بنسألك تحب نأرشف ولا لا. لو قلت آه، بيتعمل ملف واحد فيه المرجع والشرح وكل حاجة عن المشروع. مش خطوة تلقائية.</span>
+        </div>
+    </section>`;
+}
+
+function viewManage() {
+    const members = state?.members || [];
+    const rows = members.map((m) => `<li class="mng-row">
+        <span class="mng-name">${esc(m.name)}<em>${esc(m.role)}</em></span>
+        <span class="mng-meta">${esc(PROVIDER_LABEL[m.provider] || m.provider)}${m.model ? ` · ${esc(m.model)}` : ''}</span>
+        ${statusPill(m.status)}
+        <button class="btn tiny" data-toggle="${m.id}" data-active="${m.active ? 0 : 1}">${m.active ? 'تعطيل' : 'تفعيل'}</button>
+    </li>`).join('');
+
+    return `<section class="block">
+        <div class="block-head"><h2>إدارة الديوان</h2><span class="muted">${members.length} عضو</span></div>
+        <p class="muted small">الأعضاء بيتضافوا ويتعدّلوا من هنا. كل تغيير بيتسجل في سجل الأحداث.</p>
+        <form id="add-form" class="form-grid">
+            <input class="field" name="name" placeholder="الاسم" required />
+            <input class="field" name="role" placeholder="الدور" required />
+            <input class="field" name="specialty" placeholder="التخصص" />
+            <select class="field" name="provider" required>
+                <option value="openai">OpenAI</option><option value="anthropic">Anthropic</option>
+                <option value="google">Google</option><option value="mistral">Mistral</option>
+            </select>
+            <input class="field" name="model" placeholder="الموديل" />
+            <input class="field" name="key_env" placeholder="اسم متغير المفتاح" />
+            <button class="btn" type="submit">أضف للديوان</button>
+        </form>
+        <ul class="mng-list">${rows}</ul>
+    </section>
+
+    <section class="block">
+        <div class="block-head"><h2>الاتصال بالباك إند</h2></div>
+        <p class="muted small">الواجهة صفحة ثابتة على GitHub Pages. الباك إند منفصل، والمفاتيح عنده بس. العنوان والتوكن بيتحفظوا على جهازك.</p>
+        <form id="settings-form" class="form-row">
+            <input class="field" id="api-base" placeholder="https://your-backend.example.com" />
+            <input class="field" id="api-token" type="password" placeholder="توكن الباك إند" />
+            <button class="btn" type="submit">حفظ واتصال</button>
+        </form>
+        <p class="muted small" id="conn-state"></p>
+    </section>`;
+}
+
+/* ---------- الرسم ---------- */
+
+function renderNav(route) {
+    $('nav').innerHTML = NAV.map((item) => `<a class="nav-item ${item.route === route ? 'is-active' : ''}" href="#/${item.route}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[item.icon]}</svg>
+        <span>${item.label}</span>
+    </a>`).join('');
+}
+
+function renderModeBanner() {
+    const el = $('mode-banner');
+    if (!el) return;
+    const mode = state?.mode;
+    if (!mode || !mode.demo) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.className = 'mode-banner is-demo';
+    el.innerHTML = `<strong>${esc(mode.label)}</strong><span>${esc(mode.detail)}</span>`;
+}
+
+function skeleton() {
+    return `<div class="skeleton">
+        <div class="sk-line w40"></div><div class="sk-line w70"></div>
+        <div class="sk-cards">${'<div class="sk-card"></div>'.repeat(4)}</div>
+        <div class="sk-line w60"></div>
+    </div>`;
+}
+
+function render() {
+    const route = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
+    renderNav(route);
+
+    if (loading) {
+        const mb = $('mode-banner'); if (mb) { mb.hidden = true; mb.innerHTML = ''; }
+        $('view').innerHTML = skeleton();
+        $('rail-body').innerHTML = '';
+        if ($('conn-text')) $('conn-text').textContent = 'جارٍ التحميل…';
+        return;
+    }
+
+    if (loadError) {
+        $('banner').hidden = false;
+        $('banner').className = 'banner is-error';
+        $('banner').innerHTML = `<strong>مش قادر أوصل للباك إند.</strong> ${esc(loadError)} — راجع العنوان والتوكن في <a href="#/manage">إدارة الديوان</a>.`;
+        if ($('conn-text')) $('conn-text').textContent = 'غير متصل';
+        if ($('conn-pill')) $('conn-pill').classList.add('is-off');
+        $('view').innerHTML = viewHome();
+        $('rail-body').innerHTML = '';
+        bindHome();
+        return;
+    }
+
+    $('banner').hidden = true;
+    renderModeBanner();
+    const members = state.members || [];
+    const online = members.filter((m) => (STATUS[m.status] || {}).on).length;
+    if ($('conn-text')) $('conn-text').textContent = `${online} من ${members.length} متصلين الآن`;
+    if ($('conn-pill')) $('conn-pill').classList.toggle('is-off', online === 0);
+
+    const viewEl = $('view');
+    if (viewEl) viewEl.classList.toggle('is-center', route === 'home' || route === 'council');
+    const views = { home: viewHome, council: viewCouncil, chamber: viewChamber, tasks: viewTasks, decisions: viewDecisions, library: viewLibrary, archive: viewArchive, manage: viewManage };
+    try {
+        $('view').innerHTML = (views[route] || viewHome)();
+    } catch (error) {
+        $('view').innerHTML = `<div class="banner is-error"><strong>خطأ في رسم الشاشة:</strong> ${esc(error.message)}</div>`;
+        console.error(error);
+    }
+    $('rail-body').innerHTML = route === 'home' || route === 'council' ? activityPanel() + decisionCard() : '';
+    bind(route);
+}
+
+/* ---------- الأحداث ---------- */
+
+function bind(route) {
+    bindComposer();
+    if (route === 'manage') bindManage();
+    if (route === 'library') bindLibrary();
+    if (route === 'chamber') {
+        const review = $('send-review');
+        if (review) review.addEventListener('click', sendReview);
+        const approve = $('approve');
+        if (approve) approve.addEventListener('click', approveDecision);
+    }
+}
+
+function bindHome() { bindComposer(); }
+
+function bindComposer() {
+    const input = $('brief');
+    const send = $('send');
+    if (!input || !send) return;
+    const go = () => startSession(input.value);
+    send.addEventListener('click', go);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+}
+
+async function startSession(briefRaw) {
+    const brief = (briefRaw || '').trim();
+    if (!brief) return;
+    if (STATIC_DEMO) {
+        const hint = $('compose-hint');
+        if (hint) hint.textContent = 'دي نسخة عرض ثابتة من غير سيرفر — التشغيل الحقيقي محتاج السيرفر.';
+        return;
+    }
+    thinking = true;
+    if (location.hash !== '#/chamber') location.hash = '#/chamber';
+    render();
+    const hint = $('compose-hint');
+    if (hint) hint.textContent = 'بيفتح جلسة ويوزّع على المستشارين…';
+    const sendBtn = $('send');
+    if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = '…'; }
+    try {
+        const created = await api('/api/sessions', { method: 'POST', body: JSON.stringify({ brief, title: brief.slice(0, 60) }) }).then((r) => r.json());
+        if (created.error) throw new Error(created.error);
+        sessionId = created.session.id;
+        const result = await api(`/api/sessions/${sessionId}/run`, { method: 'POST' }).then((r) => r.json());
+        if (result.error) throw new Error(result.error);
+        thinking = false;
+        await refresh();
+    } catch (error) {
+        thinking = false;
+        if (hint) hint.textContent = `تعذّر: ${error.message}`;
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'إرسال'; }
+    }
+}
+
+async function sendReview() {
+    const objection = ($('objection')?.value || '').trim();
+    if (!objection || !sessionId) return;
+    await api(`/api/sessions/${sessionId}/review`, { method: 'POST', body: JSON.stringify({ objection }) });
+    await refresh();
+}
+
+async function approveDecision() {
+    if (!sessionId) return;
+    await api(`/api/sessions/${sessionId}/approve`, { method: 'POST', body: JSON.stringify({ approved: true }) });
+    await refresh();
+}
+
+function bindManage() {
+    $('add-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const payload = Object.fromEntries(new FormData(event.target).entries());
+        const res = await api('/api/members', { method: 'POST', body: JSON.stringify(payload) }).then((r) => r.json());
+        if (res.error) { alert(res.error); return; }
+        event.target.reset();
+        await refresh();
+    });
+    document.querySelectorAll('[data-toggle]').forEach((btn) => btn.addEventListener('click', async () => {
+        await api(`/api/members/${btn.dataset.toggle}/active`, { method: 'POST', body: JSON.stringify({ active: btn.dataset.active === '1' }) });
+        await refresh();
+    }));
+    $('api-base').value = localStorage.getItem(LS_BASE) || '';
+    $('api-token').value = localStorage.getItem(LS_TOKEN) || '';
+    $('conn-state').textContent = apiBase() ? `متصل بـ ${apiBase()}` : 'بيشتغل على نفس العنوان (تشغيل محلي).';
+    $('settings-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const base = $('api-base').value.trim().replace(/\/$/, '');
+        const token = $('api-token').value.trim();
+        if (base) localStorage.setItem(LS_BASE, base); else localStorage.removeItem(LS_BASE);
+        if (token) localStorage.setItem(LS_TOKEN, token); else localStorage.removeItem(LS_TOKEN);
+        await refresh();
+    });
+}
+
+function bindLibrary() {
+    $('kn-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const payload = Object.fromEntries(new FormData(event.target).entries());
+        const res = await api('/api/knowledge', { method: 'POST', body: JSON.stringify(payload) }).then((r) => r.json());
+        if (res.error) { alert(res.error); return; }
+        event.target.reset();
+        await refresh();
+    });
+}
+
+window.addEventListener('hashchange', render);
+render();
+refresh();
+setInterval(() => { if (!loading) refresh(); }, 30000);
+
+</script>
+</body>
+</html>
